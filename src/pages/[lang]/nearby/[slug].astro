@@ -1,4 +1,5 @@
 ---
+import visitorGuide from '../../../data/nearby-guide';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { copy, places, type Language } from '../../../data/nearby';
 import { languagesList } from '../../../i18n/ui';
@@ -12,6 +13,7 @@ export function getStaticPaths() {
 
 const { place, lang }: {place: typeof places[number]; lang: Language} = Astro.props;
 const ui = copy[lang];
+const guide = visitorGuide[lang];
 const name = place.name[lang];
 const labels = {
   en: { about: `About ${name}`, management: 'Management and visitor information', navigate: `Find ${name} on Google Maps`, tips: 'Before you go', walk: 'What route should I follow on site?' },
@@ -30,7 +32,9 @@ const transit = place.slug === 'jagalchi-market'
   : ui.transit[place.transit];
 const path = `nearby/${place.slug}`;
 const directory = `/${lang}/nearby/`;
-const address = `${place.address}, Busan`;
+const localAddress = place.displayAddress[lang];
+const address = lang === 'en' ? `${localAddress}, ${guide.city}` : `${guide.city}${lang === 'ko' ? ' ' : ''}${localAddress}`;
+const [specificQuestion, specificAnswer] = place.additionalFaq?.[lang]?.split('~') ?? [];
 const questions = [...ui.questions, labels.walk];
 const answers = [address, transit, hours, fees, place.photoPoint?.[lang], walk.slice(1).join(' → ')];
 const urls = [`/${lang}/`, directory, `/${lang}/${path}/`];
@@ -52,7 +56,19 @@ const attraction = {
   hasMap: place.map,
   address: {'@type': 'PostalAddress', streetAddress: place.address, addressLocality: 'Busan', addressCountry: 'KR'},
 };
-const nearby = places.filter((item) => item.district === place.district && item.slug !== place.slug).slice(0, 4);
+const relatedByPlace: Record<string, string[]> = {
+  'jagalchi-market': ['gukje-market', 'yeongdo-bridge'],
+  'yongdusan-park': ['busan-tower', 'gwangbok-ro'],
+  'busan-tower': ['yongdusan-park', 'busan-museum-of-movies'],
+  'songdo-yonggung-bridge': ['amnam-park', 'songdo-marine-cable-car'],
+  'choryang-168-stairs': ['former-baekje-hospital', 'choryang-chinatown'],
+  'un-memorial-cemetery': ['busan-museum', 'oryukdo-skywalk'],
+};
+const relatedPlaces = relatedByPlace[place.slug] ?? [];
+const nearby = places
+  .filter((item) => item.district === place.district && item.slug !== place.slug)
+  .sort((a, b) => Number(relatedPlaces.includes(b.slug)) - Number(relatedPlaces.includes(a.slug)))
+  .slice(0, 4);
 ---
 <BaseLayout title={`${name} · ${ui.directory} | ${ui.home}`} description={about} path={path} customStructuredData>
   <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify([breadcrumb, attraction])}></script>
@@ -61,14 +77,16 @@ const nearby = places.filter((item) => item.district === place.district && item.
       <header>
         <nav class="mb-4 text-sm"><a href={`/${lang}/`}>{ui.home}</a> / <a href={directory}>{ui.directory}</a></nav>
         <h1 class="font-display text-4xl sm:text-5xl font-bold mb-4">{name}</h1>
-        <p class="text-lg mb-3">{district} · {address}</p>
+        <p class="text-lg mb-3">{walk.slice(-2).join(' · ')}</p>
+        <p>{address}</p>
         <p>{hours}</p>
         <a class="inline-block mt-3 underline" href={place.map}>{labels.navigate}</a>
+        <a class="inline-block mt-3 ms-4 underline" href="#reviews">{ui.reviews}</a>
       </header>
       <section class="rounded-2xl border p-5 sm:p-6" style="background: var(--card-bg); border-color: var(--border-color);">
         <h2>{labels.about}</h2>
         <p class="font-semibold">{place.management?.text[lang]}</p>
-        <p class="mt-3">{place.story?.[lang]}</p>
+        <p class="mt-3">{guide.categories[place.category]} · {district}</p>
         {place.management && <a href={place.management.source} class="inline-block mt-3 text-sm underline">{labels.management}</a>}
       </section>
       {place.photo && <figure>
@@ -76,26 +94,47 @@ const nearby = places.filter((item) => item.district === place.district && item.
         {place.credit && <figcaption class="mt-2 text-sm"><a href={place.credit}>{ui.photoSource}</a></figcaption>}
       </figure>}
       <section>
+        <h2>{guide.explore}</h2>
+        <p>{about}</p>
+      </section>
+      <section><h2>{labels.tips}</h2><p>{specificAnswer}</p></section>
+      <section>
+        <h2>{guide.features}</h2>
+        <ul class="list-disc pl-6 space-y-1">{walk.slice(1).map((stop) => <li>{stop}</li>)}</ul>
+      </section>
+      <section>
         <h2>{ui.facts}</h2>
         <dl class="grid gap-3 rounded-xl border p-4" style="border-color: var(--border-color);">
-          {[[ui.address,address],[ui.district,district],[ui.hours,hours],[ui.fees,fees]].map(([label, value]) => (
+          {[[ui.address,address],[ui.district,district],[guide.type,guide.categories[place.category]],[guide.arrive,walk[0]],[ui.hours,hours],[ui.fees,fees]].map(([label, value]) => (
             <div class="grid sm:grid-cols-[1fr_2fr] gap-1"><dt class="font-semibold">{label}</dt><dd>{value}</dd></div>
           ))}
         </dl>
         {place.source && <a class="inline-block mt-3 underline" href={place.source}>{ui.official}</a>}
       </section>
-      <section><h2>{labels.tips}</h2><p>{about}</p></section>
+      <section><h2>{ui.hours}</h2><p>{hours}</p></section>
+      <section><h2>{ui.fees}</h2><p>{fees}</p></section>
       <section><h2>{ui.transport}</h2><p>{transit}</p><p class="mt-2">{walk[0]} → {walk[1]}</p></section>
+      <section><h2>{guide.discover}</h2><p>{place.story?.[lang]}</p></section>
       <section>
         <h2>{ui.route}</h2>
         <ol class="list-decimal pl-6 space-y-2">{walk.map((stop) => <li>{stop}</li>)}</ol>
       </section>
+      <section><h2>{guide.notices}</h2><p>{guide.notes[place.category]}</p></section>
       <section><h2>{ui.photo}</h2><p>{place.photoPoint?.[lang]}</p></section>
-      <section><h2>{ui.lodging}</h2><p>{ui.area}</p></section>
-      <section><h2>{ui.reviews}</h2><p>{address}</p><a href={place.map} class="underline">{ui.map}</a></section>
+      <section><h2>{ui.lodging}</h2><p>{guide.lodging[place.district]}</p></section>
+      <section id="reviews"><h2>{ui.reviews}</h2><p>{guide.reviews}</p><a href={place.map} class="underline">{ui.map}</a></section>
+      <section>
+        <h2>{guide.directions}</h2>
+        <p>{address}</p>
+        <a href={place.map} class="underline">{labels.navigate}</a>
+      </section>
       <section>
         <h2>{ui.faq}</h2>
         {questions.map((question, index) => <details class="rounded-xl border mb-2 p-3" style="border-color: var(--border-color);"><summary>{question}</summary><p class="mt-2">{answers[index]}</p></details>)}
+        <details class="rounded-xl border mb-2 p-3" style="border-color: var(--border-color);"><summary>{specificQuestion}</summary><p class="mt-2">{specificAnswer}</p></details>
+        <details class="rounded-xl border mb-2 p-3" style="border-color: var(--border-color);"><summary>{guide.pair}</summary>
+          <ul class="mt-2 list-disc pl-5">{nearby.slice(0, 2).map((item) => <li><a class="underline" href={`${directory}${item.slug}/`}>{item.name[lang]}</a></li>)}</ul>
+        </details>
       </section>
       <section>
         <h2>{ui.other}</h2>

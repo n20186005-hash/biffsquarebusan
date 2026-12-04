@@ -1,3 +1,5 @@
+import rawAddresses from './place-addresses.txt?raw';
+import rawFaq from './place-faq.txt?raw';
 import rawManagement from './place-management.txt?raw';
 import rawStories from './place-stories.txt?raw';
 import rawWalks from './place-walks.txt?raw';
@@ -74,6 +76,11 @@ function localizedByPlace(raw: string) {
 }
 
 const photoPoints = localizedByPlace(rawPhotoPoints);
+const additionalFaq = localizedByPlace(rawFaq);
+const localizedAddresses = new Map(rawAddresses.trim().split('\n').map((line) => {
+  const [slug, zh, ja, ko] = line.split('|');
+  return [slug, {zh, ja, ko}] as const;
+}));
 const stories = localizedByPlace(rawStories);
 const walks = localizedByPlace(rawWalks);
 const management = new Map(rawManagement.trim().split('\n').flatMap((line) => {
@@ -92,6 +99,8 @@ export const places = rawPlaces.trim().split('\n').map((line) => {
     transit: routes.indexOf(route),
     address,
     photoPoint: photoPoints.get(slug),
+    additionalFaq: additionalFaq.get(slug),
+    displayAddress: {en: address, ...localizedAddresses.get(slug)},
     story: stories.get(slug),
     walk: walks.get(slug),
     management: management.get(slug),

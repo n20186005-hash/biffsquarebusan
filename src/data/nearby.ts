@@ -1,3 +1,6 @@
+import rawManagement from './place-management.txt?raw';
+import rawStories from './place-stories.txt?raw';
+import rawWalks from './place-walks.txt?raw';
 import rawPhotoPoints from './photo-points.txt?raw';
 import rawPlaces from './places.txt?raw';
 import assets from './place-assets.json';
@@ -63,9 +66,19 @@ const detailLanguages = ['en', 'zh', 'ja', 'ko'] as const;
 const localize = (values: string[] = []) =>
   Object.fromEntries(detailLanguages.map((lang, index) => [lang, values[index]]));
 
-const photoPoints = new Map(rawPhotoPoints.trim().split('\n').map((line) => {
-  const [slug, ...localized] = line.split('|');
-  return [slug, localize(localized)] as const;
+function localizedByPlace(raw: string) {
+  return new Map(raw.trim().split('\n').map((line) => {
+    const [slug, ...localized] = line.split('|');
+    return [slug, localize(localized)] as const;
+  }));
+}
+
+const photoPoints = localizedByPlace(rawPhotoPoints);
+const stories = localizedByPlace(rawStories);
+const walks = localizedByPlace(rawWalks);
+const management = new Map(rawManagement.trim().split('\n').flatMap((line) => {
+  const [slugs, source, ...localized] = line.split('|');
+  return slugs.split(',').map((slug) => [slug, { source, text: localize(localized) }] as const);
 }));
 
 export const places = rawPlaces.trim().split('\n').map((line) => {
@@ -79,8 +92,11 @@ export const places = rawPlaces.trim().split('\n').map((line) => {
     transit: routes.indexOf(route),
     address,
     photoPoint: photoPoints.get(slug),
+    story: stories.get(slug),
+    walk: walks.get(slug),
+    management: management.get(slug),
     about: {en:aboutEn, zh:aboutZh, ja:aboutJa, ko:aboutKo},
-    map: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(local + ' 부산 ' + copy.ko.districts[district as District]),
+    map: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([local, '부산', copy.ko.districts[district as District], /^\d/.test(address) && address].filter(Boolean).join(' ')),
     ...media[slug],
     source: details?.source ?? media[slug]?.source,
     hours: localize(details?.hours),

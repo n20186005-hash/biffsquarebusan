@@ -13,6 +13,14 @@ export function getStaticPaths() {
 const { place, lang }: {place: typeof places[number]; lang: Language} = Astro.props;
 const ui = copy[lang];
 const name = place.name[lang];
+const labels = {
+  en: { about: `About ${name}`, management: 'Management and visitor information', navigate: `Find ${name} on Google Maps`, tips: 'Before you go', walk: 'What route should I follow on site?' },
+  zh: { about: `关于${name}`, management: '管理与参观信息来源', navigate: `在 Google 地图搜索${name}`, tips: '游览建议', walk: '到达后怎么走？' },
+  ja: { about: `${name}について`, management: '管理・観光案内の出典', navigate: `Google マップで${name}を検索`, tips: '見学のポイント', walk: '現地ではどの順で歩きますか？' },
+  ko: { about: `${name} 소개`, management: '관리 및 관람 안내 출처', navigate: `Google 지도에서 ${name} 검색`, tips: '관람 팁', walk: '현장에서는 어떤 순서로 둘러보나요?' },
+}[lang];
+const walk = place.walk?.[lang]?.split(' → ') ?? [];
+
 const about = place.about[lang];
 const district = ui.districts[place.district];
 const hours = place.hours[lang] ?? ui.access[place.category];
@@ -23,7 +31,8 @@ const transit = place.slug === 'jagalchi-market'
 const path = `nearby/${place.slug}`;
 const directory = `/${lang}/nearby/`;
 const address = `${place.address}, Busan`;
-const answers = [address, transit, hours, fees, place.photoPoint?.[lang] ?? about];
+const questions = [...ui.questions, labels.walk];
+const answers = [address, transit, hours, fees, place.photoPoint?.[lang], walk.slice(1).join(' → ')];
 const urls = [`/${lang}/`, directory, `/${lang}/${path}/`];
 const breadcrumb = {
   '@context': 'https://schema.org',
@@ -52,14 +61,15 @@ const nearby = places.filter((item) => item.district === place.district && item.
       <header>
         <nav class="mb-4 text-sm"><a href={`/${lang}/`}>{ui.home}</a> / <a href={directory}>{ui.directory}</a></nav>
         <h1 class="font-display text-4xl sm:text-5xl font-bold mb-4">{name}</h1>
-        <p class="text-lg mb-3">{about}</p>
+        <p class="text-lg mb-3">{district} · {address}</p>
         <p>{hours}</p>
-        <a class="inline-block mt-3 underline" href={place.map}>{ui.map}</a>
+        <a class="inline-block mt-3 underline" href={place.map}>{labels.navigate}</a>
       </header>
-      <section>
-        <h2>{ui.about}</h2>
-        <p>{address} · {district}</p>
-        {place.manager?.[lang] && <p>{place.manager[lang]}</p>}
+      <section class="rounded-2xl border p-5 sm:p-6" style="background: var(--card-bg); border-color: var(--border-color);">
+        <h2>{labels.about}</h2>
+        <p class="font-semibold">{place.management?.text[lang]}</p>
+        <p class="mt-3">{place.story?.[lang]}</p>
+        {place.management && <a href={place.management.source} class="inline-block mt-3 text-sm underline">{labels.management}</a>}
       </section>
       {place.photo && <figure>
         <img src={place.photo} alt={name} class="w-full max-h-[32rem] object-cover rounded-2xl" decoding="async" />
@@ -74,17 +84,18 @@ const nearby = places.filter((item) => item.district === place.district && item.
         </dl>
         {place.source && <a class="inline-block mt-3 underline" href={place.source}>{ui.official}</a>}
       </section>
-      <section><h2>{ui.transport}</h2><p>{transit}</p></section>
+      <section><h2>{labels.tips}</h2><p>{about}</p></section>
+      <section><h2>{ui.transport}</h2><p>{transit}</p><p class="mt-2">{walk[0]} → {walk[1]}</p></section>
       <section>
         <h2>{ui.route}</h2>
-        <ol class="list-decimal pl-6 space-y-2"><li>{ui.first}</li><li>{about}</li><li>{ui.last}</li></ol>
+        <ol class="list-decimal pl-6 space-y-2">{walk.map((stop) => <li>{stop}</li>)}</ol>
       </section>
       <section><h2>{ui.photo}</h2><p>{place.photoPoint?.[lang]}</p></section>
       <section><h2>{ui.lodging}</h2><p>{ui.area}</p></section>
       <section><h2>{ui.reviews}</h2><p>{address}</p><a href={place.map} class="underline">{ui.map}</a></section>
       <section>
         <h2>{ui.faq}</h2>
-        {ui.questions.map((question, index) => <details class="rounded-xl border mb-2 p-3" style="border-color: var(--border-color);"><summary>{question}</summary><p class="mt-2">{answers[index]}</p></details>)}
+        {questions.map((question, index) => <details class="rounded-xl border mb-2 p-3" style="border-color: var(--border-color);"><summary>{question}</summary><p class="mt-2">{answers[index]}</p></details>)}
       </section>
       <section>
         <h2>{ui.other}</h2>

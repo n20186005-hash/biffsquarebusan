@@ -1,11 +1,15 @@
 ---
 import { getI18n } from '../i18n/ui';
 
-import { copy, type Language } from '../data/nearby';
+import { copy, places, type Language } from '../data/nearby';
 
 const { lang, messages } = getI18n(Astro.url);
 
-const nearby = copy[lang as Language];
+const language = lang as Language;
+const nearby = copy[language];
+const featured = places.slice(0, 6);
+const directory = `/${lang}/nearby/`;
+const allPlaces = {en: 'See all nearby attractions', zh: '查看全部周边景点', ja: '周辺の名所をすべて見る', ko: '주변 명소 모두 보기'}[language];
 
 // The in-depth guides live at /en/<slug>/ (English content).
 const topics = [
@@ -35,5 +39,20 @@ const topics = [
         </a>
       ))}
     </div>
+  </div>
+</section>
+
+<section id="nearby" class="section-padding" style="background: var(--bg-secondary); color: var(--text-primary);">
+  <div class="max-w-4xl mx-auto px-4">
+    <h2 class="font-display text-3xl font-semibold mb-3 text-center">{nearby.directory}</h2>
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4 mt-6">
+      {featured.map((place) => (
+        <a href={`${directory}${place.slug}/`} class="block rounded-2xl p-4 border transition hover:-translate-y-0.5" style="background: var(--card-bg); border-color: var(--border-color);">
+          <h3 class="font-display text-lg font-semibold">{place.name[language]}</h3>
+          <span class="text-sm" style="color: var(--text-secondary);">{nearby.districts[place.district]}</span>
+        </a>
+      ))}
+    </div>
+    <a href={directory} class="block mt-6 text-center font-semibold underline">{allPlaces}</a>
   </div>
 </section>

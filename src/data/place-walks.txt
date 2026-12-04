@@ -1,0 +1,31 @@
+jagalchi-market|Jagalchi Station waterfront exit → fish tanks in the main hall → harbor promenade|札嘎其站临海出口 → 主楼水槽区 → 港边步道|チャガルチ駅の海側出口 → 本館の水槽 → 港の遊歩道|자갈치역 바다 쪽 출구 → 본관 수조 → 항구 산책로
+gukje-market|Jagalchi Station → market arcade on Junggu-ro → kitchenware lanes → clothing lanes|札嘎其站 → 中区路市场拱棚 → 厨具巷 → 成衣巷|チャガルチ駅 → 中区路のアーケード → 台所用品通り → 衣料品通り|자갈치역 → 중구로 아케이드 → 주방용품 골목 → 의류 골목
+bupyeong-kkangtong-market|Jagalchi Station → Bupyeong 1-gil entrance → daytime shops → evening food carts|札嘎其站 → 富平一路入口 → 日间商铺 → 夜市餐车|チャガルチ駅 → 富平1ギル入口 → 昼の店舗 → 夜の屋台|자갈치역 → 부평1길 입구 → 낮 점포 → 저녁 먹거리 노점
+bosu-book-street|Jagalchi Station → Chaekbanggolmok-gil → shopfront shelves → uphill end of the book lane|札嘎其站 → 书店巷路 → 门前书架 → 书巷坡上出口|チャガルチ駅 → 本屋通り → 店先の書棚 → 坂上の出口|자갈치역 → 책방골목길 → 가게 앞 책장 → 골목 위쪽 출구
+yongdusan-park|Nampo Station → Gwangbok-ro uphill entrance → pavilion → hilltop plaza|南浦站 → 光复路上山入口 → 亭台 → 山顶广场|南浦駅 → 光復路の上り口 → 楼閣 → 丘の広場|남포역 → 광복로 오르막 입구 → 누각 → 언덕 광장
+busan-tower|Nampo Station → Yongdusan Park plaza → tower ticket desk → harbor-facing windows|南浦站 → 龙头山公园广场 → 塔下售票处 → 面向港湾的观景窗|南浦駅 → 龍頭山公園広場 → タワー券売所 → 港側の展望窓|남포역 → 용두산공원 광장 → 타워 매표소 → 항구 쪽 전망창
+forty-steps|Jungang Station → 40gyedan-gil street displays → foot of the stairs → upper landing|中央站 → 四十阶梯路街头展陈 → 台阶底部 → 上方平台|中央駅 → 40階段通りの展示 → 階段下 → 上の踊り場|중앙역 → 40계단길 거리 전시 → 계단 아래 → 위쪽 계단참
+gwangbok-ro|Nampo Station → Gwangbok-ro east end → fashion shops → Yongdusan uphill turnoff|南浦站 → 光复路东口 → 时装商铺 → 龙头山上行岔口|南浦駅 → 光復路東端 → ファッション店 → 龍頭山への分岐|남포역 → 광복로 동쪽 입구 → 패션 상가 → 용두산 오르막 갈림길
+busan-modern-history-museum|Jungang Station → main entrance on Daecheong-ro → former banking rooms → port-history exhibits|中央站 → 大厅路主馆入口 → 旧银行空间 → 港城历史展区|中央駅 → 大庁路の本館入口 → 旧銀行の空間 → 港町史の展示|중앙역 → 대청로 본관 입구 → 옛 은행 공간 → 항구 역사 전시
+busan-museum-of-movies|Jungang Station → Daecheong-ro 126beon-gil entrance → production displays → screening exhibits|中央站 → 大厅路126番街馆门 → 制作展项 → 放映展项|中央駅 → 大庁路126番ギル入口 → 制作展示 → 上映展示|중앙역 → 대청로126번길 입구 → 제작 전시 → 상영 전시
+yeongdo-bridge|Nampo Station → Nampo waterfront → bascule viewing point → Yeongdo-side footway|南浦站 → 南浦水岸 → 开启桥跨观景点 → 影岛侧人行道|南浦駅 → 南浦の水辺 → 可動部分の見える場所 → 影島側歩道|남포역 → 남포 물가 → 도개부 조망 지점 → 영도 쪽 보행로
+huinnyeoul-culture-village|Nampo bus stop → Huinnyeoul Culture Village stop → upper residential lane → public viewpoint|南浦公交站 → 白浅滩文化村站 → 上层居民巷 → 公共观景处|南浦のバス停 → ヒンヨウル文化村停留所 → 上段の住宅路地 → 公共展望所|남포 정류장 → 흰여울문화마을 정류장 → 위쪽 주택 골목 → 공용 전망
+jeoryeong-coastal-walk|Huinnyeoul bus stop → signed public stairs → paved seafront path → return at the next open exit|白浅滩公交站 → 有标识的公共楼梯 → 铺装海边步道 → 由下一个开放出口返回|ヒンヨウル停留所 → 標識のある公共階段 → 海沿いの舗装路 → 次の開放出口から戻る|흰여울 정류장 → 표지판이 있는 공용 계단 → 포장 해안길 → 다음 열린 출구로 복귀
+taejongdae|Taejongdae bus terminus → park gate → ridge loop → fenced cliff overlook|太宗台公交终点站 → 公园入口 → 山脊环道 → 有护栏的海崖观景台|太宗台バス終点 → 公園入口 → 尾根の周回路 → 柵のある断崖展望所|태종대 버스 종점 → 공원 입구 → 능선 순환길 → 난간이 있는 절벽 전망대
+national-maritime-museum|Dongsam museum bus stop → waterfront entrance → ship models → aquarium corridor|东三洞博物馆公交站 → 临水馆门 → 船模展区 → 水族通道|東三洞の博物館停留所 → 水辺側の入口 → 船の模型 → 水族展示の通路|동삼동 박물관 정류장 → 수변 입구 → 선박 모형 → 수족관 통로
+kangkangee-arts-village|Yeongdo end of Yeongdodaegyo → Daepyeong-dong → village sign → public art along the shipyards|影岛大桥影岛端 → 大平洞 → 艺术村标识 → 船厂外的公共艺术|影島大橋の影島側 → 大平洞 → 村の看板 → 造船所沿いの公共アート|영도대교 영도 쪽 → 대평동 → 마을 표지 → 조선소 길의 공공미술
+songdo-beach|Songdo Beach bus stop → central sand → waterfront promenade → view of the cable cars|松岛海水浴场公交站 → 沙滩中段 → 海滨步道 → 缆车观景处|松島海水浴場停留所 → 砂浜中央 → 水辺の遊歩道 → ロープウェイの見える場所|송도해수욕장 정류장 → 백사장 중앙 → 해안 산책로 → 케이블카 조망
+songdo-marine-cable-car|Songdo Bay station → ticketing and boarding → harbor crossing → Amnam side station|松岛湾站 → 购票乘车 → 横越海湾 → 岩南侧终点站|松島ベイ駅 → 発券・乗車 → 湾を横断 → 岩南側の駅|송도베이 정류장 → 매표·탑승 → 바다 횡단 → 암남 쪽 정류장
+songdo-yonggung-bridge|Amnam Park entrance → bridge ticket gate → Dongseom lookout → return across the bridge|岩南公园入口 → 云桥检票处 → 东岛观景处 → 原桥返回|岩南公園入口 → 橋の入場口 → 東島展望場所 → 橋を戻る|암남공원 입구 → 구름다리 매표 입구 → 동섬 전망 → 다리를 건너 복귀
+amnam-park|Amnam Park bus stop → seafront entrance → marked wooded path → harbor gaps between the trees|岩南公园公交站 → 海边入口 → 有标识的林道 → 树间港景|岩南公園停留所 → 海側入口 → 案内のある林道 → 木々の間の港景色|암남공원 정류장 → 해안 입구 → 표시된 숲길 → 나무 사이 항구 전망
+gamcheon-culture-village|Toseong Station → village bus to the upper entrance → visitor map → signed terrace lanes|土城站 → 社区公交至高处入口 → 导览图 → 有标识的坡巷|土城駅 → マウルバスで上側入口 → 案内図 → 標識のある段状の路地|토성역 → 마을버스로 위쪽 입구 → 안내 지도 → 표시된 언덕 골목
+ami-tombstone-village|Toseong Station → Ami-ro uphill lane → public interpretation panels → stonework along the lane|土城站 → 峨嵋路上行巷 → 公共历史说明牌 → 巷道石材|土城駅 → 峨嵋路の坂 → 公共解説板 → 路地の石材|토성역 → 아미로 오르막 골목 → 공공 해설판 → 골목의 석재
+provisional-capital-memorial-hall|Toseong Station → Imsisudoginyeom-ro → former residence and garden → wartime capital displays|土城站 → 临时首都纪念路 → 旧官邸与庭院 → 战时首都展览|土城駅 → 臨時首都記念路 → 旧官邸と庭 → 戦時首都の展示|토성역 → 임시수도기념로 → 옛 관저와 정원 → 피란수도 전시
+democracy-park|Democracy Park bus stop → memorial building → hilltop plaza → old downtown view|民主公园公交站 → 纪念馆 → 山顶广场 → 旧城观景处|民主公園停留所 → 記念館 → 丘の広場 → 旧市街の眺め|민주공원 정류장 → 기념관 → 언덕 광장 → 원도심 전망
+choryang-168-stairs|Busan Station → Choryang Ibagu-gil lower lane → stair foot → upper landing|釜山站 → 草梁故事路低处巷口 → 阶梯底部 → 高处平台|釜山駅 → 草梁イバグキル下の路地 → 階段下 → 上の踊り場|부산역 → 초량 이바구길 아래 골목 → 계단 아래 → 위쪽 계단참
+former-baekje-hospital|Busan Station → Jungang-daero 209beon-gil → brick façade → continuation onto Ibagu-gil|釜山站 → 中央大路209番街 → 旧医院砖立面 → 接草梁故事路|釜山駅 → 中央大路209番ギル → 旧病院のレンガ外壁 → イバグキルへ|부산역 → 중앙대로209번길 → 옛 병원 벽돌 외벽 → 이바구길로 이동
+choryang-chinatown|Busan Station → gate across Jungang-daero → restaurant lane → side streets|釜山站 → 中央大路对面的牌楼 → 餐馆街 → 两侧支巷|釜山駅 → 中央大路向かいの門 → 飲食店通り → 脇道|부산역 → 중앙대로 건너 패루 → 음식점 골목 → 옆길
+un-memorial-cemetery|UN Memorial Cemetery bus stop → main gate → national burial plots → memorial paths|联合国纪念公墓公交站 → 正门 → 各国墓区 → 纪念步道|国連記念公園停留所 → 正門 → 各国の墓域 → 追悼の通路|유엔기념공원 정류장 → 정문 → 국가별 묘역 → 추모 통로
+busan-museum|Busan Museum bus stop → main entrance → permanent exhibits → outdoor stone displays|釜山博物馆公交站 → 主馆入口 → 常设展 → 室外石造展品|釜山博物館停留所 → 本館入口 → 常設展示 → 屋外の石造展示|부산박물관 정류장 → 본관 입구 → 상설 전시 → 야외 석조 전시
+oryukdo-skywalk|Oryukdo Skywalk bus stop → cliff-top approach → island viewpoint → glass deck|五六岛天空步道公交站 → 崖顶入口段 → 群岛观景处 → 玻璃平台|五六島スカイウォーク停留所 → 崖上の道 → 島の展望場所 → ガラス床|오륙도 스카이워크 정류장 → 절벽 위 진입로 → 섬 전망 → 유리 전망대
+dadaepo-beach|Dadaepo Beach Station → seafront park → dry upper beach → sunset view across the flats|多大浦海水浴场站 → 海滨公园 → 高处干沙滩 → 潮滩落日观景处|多大浦海水浴場駅 → 海辺の公園 → 乾いた浜の上側 → 干潟越しの夕景|다대포해수욕장역 → 해변공원 → 위쪽 마른 모래밭 → 갯벌 너머 일몰 전망

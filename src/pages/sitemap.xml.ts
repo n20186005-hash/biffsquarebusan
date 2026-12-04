@@ -1,3 +1,6 @@
+import { places } from '../data/nearby';
+import { buildAlternates, languagesList } from '../i18n/ui';
+
 export const prerender = true;
 
 const BASE = 'https://biffsquarebusan.com';
@@ -18,6 +21,11 @@ const topics = [
 
 const urls = [
   ...langs.map((l) => ({ loc: `${BASE}/${l}/`, alternates: homeAlternates })),
+  ...['nearby', ...places.map((place) => `nearby/${place.slug}`)].flatMap((path) => {
+    const paths = buildAlternates(path);
+    const alternates = [...languagesList.map((lang) => ({ lang, href: paths[lang] })), {lang: 'x-default', href: paths.xDefault}];
+    return languagesList.map((lang) => ({ loc: paths[lang], alternates }));
+  }),
   ...topics.map((s) => ({ loc: `${BASE}/en/${s}/` })),
 ];
 

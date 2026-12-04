@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { copy, places, type Language } from '../../../data/nearby';
+import { languagesList } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  return languagesList.flatMap((lang) => places.map((place) => ({
+    params: { lang, slug: place.slug },
+    props: { place, lang },
+  })));
+}
+
+const { place, lang }: {place: typeof places[number]; lang: Language} = Astro.props;
+const ui = copy[lang];
+const name = place.name[lang];
+const about = place.about[lang];
+const district = ui.districts[place.district];
+const hours = place.hours[lang] ?? ui.access[place.category];
+const fees = place.fees[lang] ?? ui.costs[place.category];
+const transit = place.slug === 'jagalchi-market'
+  ? { en: 'Cross Gudeok-ro from BIFF Square and follow Jagalchihaean-ro to the waterfront market building.', zh: '从 BIFF 广场穿过九德路，沿札嘎其海岸路走到海边市场主楼。', ja: 'BIFF広場から九徳路を渡り、チャガルチ海岸路を水辺の市場本館へ。', ko: '비프광장에서 구덕로를 건너 자갈치해안로의 항구 쪽 시장 본관으로 가세요.' }[lang]
+  : ui.transit[place.transit];
+const path = `nearby/${place.slug}`;
+const directory = `/${lang}/nearby/`;
+const address = `${place.address}, Busan`;
+const answers = [address, transit, hours, fees, place.photoPoint?.[lang] ?? about];
+const urls = [`/${lang}/`, directory, `/${lang}/${path}/`];
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [ui.home, ui.directory, name].map((label, index) => ({
+    '@type': 'ListItem', position: index + 1, name: label, item: new URL(urls[index], Astro.site).href,
+  })),
+};
+const attraction = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristAttraction',
+  name,
+  alternateName: place.name.ko,
+  description: about,
+  url: new URL(urls[2], Astro.site).href,
+  image: place.photo && new URL(place.photo, Astro.site).href,
+  hasMap: place.map,
+  address: {'@type': 'PostalAddress', streetAddress: place.address, addressLocality: 'Busan', addressCountry: 'KR'},
+};
+const nearby = places.filter((item) => item.district === place.district && item.slug !== place.slug).slice(0, 4);
+---
+<BaseLayout title={`${name} · ${ui.directory} | ${ui.home}`} description={about} path={path} customStructuredData>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify([breadcrumb, attraction])}></script>
+  <article class="section-padding" style="background: var(--bg-secondary); color: var(--text-primary);">
+    <div class="max-w-3xl mx-auto px-4 space-y-9">
+      <header>
+        <nav class="mb-4 text-sm"><a href={`/${lang}/`}>{ui.home}</a> / <a href={directory}>{ui.directory}</a></nav>
+        <h1 class="font-display text-4xl sm:text-5xl font-bold mb-4">{name}</h1>
+        <p class="text-lg mb-3">{about}</p>
+        <p>{hours}</p>
+        <a class="inline-block mt-3 underline" href={place.map}>{ui.map}</a>
+      </header>
+      <section>
+        <h2>{ui.about}</h2>
+        <p>{address} · {district}</p>
+        {place.manager?.[lang] && <p>{place.manager[lang]}</p>}
+      </section>
+      {place.photo && <figure>
+        <img src={place.photo} alt={name} class="w-full max-h-[32rem] object-cover rounded-2xl" decoding="async" />
+        {place.credit && <figcaption class="mt-2 text-sm"><a href={place.credit}>{ui.photoSource}</a></figcaption>}
+      </figure>}
+      <section>
+        <h2>{ui.facts}</h2>
+        <dl class="grid gap-3 rounded-xl border p-4" style="border-color: var(--border-color);">
+          {[[ui.address,address],[ui.district,district],[ui.hours,hours],[ui.fees,fees]].map(([label, value]) => (
+            <div class="grid sm:grid-cols-[1fr_2fr] gap-1"><dt class="font-semibold">{label}</dt><dd>{value}</dd></div>
+          ))}
+        </dl>
+        {place.source && <a class="inline-block mt-3 underline" href={place.source}>{ui.official}</a>}
+      </section>
+      <section><h2>{ui.transport}</h2><p>{transit}</p></section>
+      <section>
+        <h2>{ui.route}</h2>
+        <ol class="list-decimal pl-6 space-y-2"><li>{ui.first}</li><li>{about}</li><li>{ui.last}</li></ol>
+      </section>
+      <section><h2>{ui.photo}</h2><p>{place.photoPoint?.[lang]}</p></section>
+      <section><h2>{ui.lodging}</h2><p>{ui.area}</p></section>
+      <section><h2>{ui.reviews}</h2><p>{address}</p><a href={place.map} class="underline">{ui.map}</a></section>
+      <section>
+        <h2>{ui.faq}</h2>
+        {ui.questions.map((question, index) => <details class="rounded-xl border mb-2 p-3" style="border-color: var(--border-color);"><summary>{question}</summary><p class="mt-2">{answers[index]}</p></details>)}
+      </section>
+      <section>
+        <h2>{ui.other}</h2>
+        <ul class="grid sm:grid-cols-2 gap-3">
+          {nearby.map((item) => <li><a class="underline" href={`${directory}${item.slug}/`}>{item.name[lang]}</a></li>)}
+        </ul>
+        <a href={directory} class="inline-block mt-3 underline">{ui.directory}</a>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
+<style>
+  h2 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; margin-bottom: .6rem; }
+</style>

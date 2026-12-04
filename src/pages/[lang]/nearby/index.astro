@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { languagesList } from '../../../i18n/ui';
+import { copy, places, type Language } from '../../../data/nearby';
+
+export function getStaticPaths() {
+  return languagesList.map((lang) => ({ params: { lang }, props: { lang } }));
+}
+
+const { lang }: {lang: Language} = Astro.props;
+const ui = copy[lang];
+---
+<BaseLayout title={`${ui.directory} | ${ui.home}`} description={ui.intro} path="nearby" customStructuredData>
+  <article class="section-padding" style="background: var(--bg-secondary); color: var(--text-primary);">
+    <div class="max-w-4xl mx-auto px-4">
+      <a class="underline" href={`/${lang}/`}>{ui.home}</a>
+      <h1 class="font-display text-4xl font-bold mt-4 mb-3">{ui.directory}</h1>
+      <p class="mb-8">{ui.intro}</p>
+      {Object.entries(ui.districts).map(([district, label]) => (
+        <section class="mb-10">
+          <h2 class="font-display text-2xl font-semibold mb-4">{label}</h2>
+          <ul class="grid sm:grid-cols-2 gap-4">
+            {places.filter((place) => place.district === district).map((place) => (
+              <li class="rounded-2xl border p-4" style="background: var(--card-bg); border-color: var(--border-color);">
+                <h3 class="font-display text-xl font-semibold"><a href={`/${lang}/nearby/${place.slug}/`}>{place.name[lang]}</a></h3>
+                <p class="mt-2">{place.about[lang]}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </article>
+</BaseLayout>

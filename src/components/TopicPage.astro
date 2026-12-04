@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { copy, places } from '../data/nearby';
 import { getI18n } from '../i18n/ui';
 
 interface TopicMeta {
@@ -31,6 +32,16 @@ const breadcrumbItems = [
   { name: topic.breadcrumb, url: canonical },
 ];
 
+const squareMap = 'https://maps.app.goo.gl/tCW3sCK7uSse6LtG7';
+const destination = topicKey === 'nearby';
+const visitNotes: Record<string, { heading: string; text: string }> = {
+  streetFood: {heading: 'Before you order', text: 'Ask about nuts and seeds before buying ssiat hotteok. For a longer food walk, start at the square, then continue to Bupyeong Kkangtong Market for its evening food stalls.'},
+  gettingThere: {heading: 'Choose your arrival point', text: 'Use Jagalchi Station for the square itself. If you are also visiting the waterfront, cross Gudeok-ro after seeing the handprints and finish at Jagalchi Market’s harbor promenade.'},
+  visitingGuide: {heading: 'Plan your first circuit', text: 'Walk the handprint pavement before joining a stall queue. Leave the open pedestrian route clear when you stop, especially near theater doors and the busier street entrances.'},
+  handprints: {heading: 'Read the pavement', text: 'Look for the names engraved alongside the handprints and compare them as you walk between the theater entrances. Photograph from the side so people can continue past you.'},
+};
+const note = visitNotes[topicKey];
+const featurePlaces = places.slice(0, 11);
 const otherTopics = TOPIC_ORDER.filter((t) => t.key !== topicKey);
 
 const breadcrumbLd = {
@@ -57,9 +68,9 @@ const faqLd = {
 const alternatesOverride = { en: canonical, xDefault: canonical };
 ---
 
-<BaseLayout title={topic.title} description={topic.description} path={`en/${meta.slug}`} alternatesOverride={alternatesOverride}>
-  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
-  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+<BaseLayout title={topic.title} description={topic.description} path={`en/${meta.slug}`} alternatesOverride={alternatesOverride} customStructuredData>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 
   <article class="section-padding" style="background: var(--bg-secondary);">
     <div class="max-w-3xl mx-auto px-4">
@@ -81,6 +92,29 @@ const alternatesOverride = { en: canonical, xDefault: canonical };
       <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold mt-4 mb-4" style="color: var(--text-primary);">{topic.h1}</h1>
       <p class="text-lg leading-relaxed mb-10" style="color: var(--text-secondary);">{topic.intro}</p>
 
+      <section class="mb-10 rounded-xl border p-4" style="border-color: var(--border-color);">
+        <h2 class="font-display text-2xl font-semibold mb-3">Visitor information</h2>
+        {destination ? (
+          <p>Open each place’s guide for its entrance, transport, opening information and reviews.</p>
+        ) : (
+          <>
+            <p>BIFF Square is a public pedestrian street in Nampo-dong, Jung-gu. Access to the street is free, with independent hours for cinemas and food stalls.</p>
+            <p class="mt-2">Take Metro Line 1 to Jagalchi Station, Exit 7, and follow BIFF Gwangjang-ro into the square.</p>
+            <p class="mt-2">Jung-gu district lists the square as part of the Yongdusan–Jagalchi Special Tourist Zone. The Busan International Film Festival runs its own festival programme.</p>
+            <p class="mt-2"><a class="underline" href={squareMap}>BIFF Square map and visitor reviews</a> · Google Maps 4.1 (20,220 reviews, October 2026)</p>
+            <p class="mt-2"><a class="underline" href="https://www.bsjunggu.go.kr/eng/index.junggu?menuCd=DOM_000001202001000000">Jung-gu tourist zone information</a></p>
+          </>
+        )}
+        <a href="/en/nearby/" class="inline-block underline mt-3">{copy.en.directory}</a>
+      </section>
+
+      {note && (
+        <section class="mb-10">
+          <h2 class="font-display text-2xl font-semibold mb-3">{note.heading}</h2>
+          <p>{note.text}</p>
+          <img src="/gallery/biffsquarebusan-3.jpg" alt="BIFF Square in Nampo-dong, Busan" class="rounded-2xl mt-4 w-full max-h-96 object-cover" loading="lazy" />
+        </section>
+      )}
       {topic.sections.map((s: { heading: string; body: string; bullets?: string[] }) => (
         <section class="mb-10">
           <h2 class="font-display text-2xl font-semibold mb-3" style="color: var(--text-primary);">{s.heading}</h2>
@@ -93,6 +127,12 @@ const alternatesOverride = { en: canonical, xDefault: canonical };
         </section>
       ))}
 
+      {destination && <section class="mb-10">
+        <h2 class="font-display text-2xl font-semibold mb-3">Places to visit around Nampo</h2>
+        <ul class="space-y-2">
+          {featurePlaces.map((place) => <li><a class="underline" href={`/en/nearby/${place.slug}/`}>{place.name.en}</a> · <a href={place.map}>Map and reviews</a></li>)}
+        </ul>
+      </section>}
       <section class="mb-10">
         <h2 class="font-display text-2xl font-semibold mb-4" style="color: var(--text-primary);">{messages.faq.title}</h2>
         <div class="space-y-3">

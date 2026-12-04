@@ -1,7 +1,11 @@
 ---
 import { getI18n } from '../i18n/ui';
 
-const { messages } = getI18n(Astro.url);
+import { copy, type Language } from '../data/nearby';
+
+const { lang, messages } = getI18n(Astro.url);
+
+const nearby = copy[lang as Language];
 
 // The in-depth guides live at /en/<slug>/ (English content).
 const topics = [
@@ -20,6 +24,10 @@ const topics = [
       In-depth guides to plan your visit — {messages.topicLinksNote ?? 'available in English'}.
     </p>
     <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+      <a href={`/${lang}/nearby/`} class="block rounded-2xl p-5 border transition hover:-translate-y-0.5" style="background: var(--card-bg); border-color: var(--border-color); box-shadow: var(--card-shadow);">
+        <h3 class="font-display text-lg font-semibold mb-1">{nearby.directory}</h3>
+        <p class="text-sm" style="color: var(--text-muted);">{nearby.intro}</p>
+      </a>
       {topics.map((t) => (
         <a href={`/en/${t.slug}/`} class="block rounded-2xl p-5 border transition hover:-translate-y-0.5" style="background: var(--card-bg); border-color: var(--border-color); box-shadow: var(--card-shadow); text-decoration: none;">
           <h3 class="font-display text-lg font-semibold mb-1" style="color: var(--text-primary);">{t.label}</h3>

@@ -11,10 +11,11 @@ interface Props {
   description: string;
   path?: string;
   noIndex?: boolean;
+  customStructuredData?: boolean;
   alternatesOverride?: Record<string, string>;
 }
 
-const { title, description, path = '', noIndex = false, alternatesOverride } = Astro.props;
+const { title, description, path = '', noIndex = false, customStructuredData = false, alternatesOverride } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const htmlLang = htmlLangAttr(lang);
 const alts = alternatesOverride ?? buildAlternates(path);
@@ -98,10 +99,10 @@ const jsonLd = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noIndex && <meta name="robots" content="noindex" />}
-    <link rel="alternate" hreflang="zh" href={alts.zh} />
-    <link rel="alternate" hreflang="en" href={alts.en} />
-    <link rel="alternate" hreflang="ja" href={alts.ja} />
-    <link rel="alternate" hreflang="ko" href={alts.ko} />
+    {alts.zh && <link rel="alternate" hreflang="zh" href={alts.zh} />}
+    {alts.en && <link rel="alternate" hreflang="en" href={alts.en} />}
+    {alts.ja && <link rel="alternate" hreflang="ja" href={alts.ja} />}
+    {alts.ko && <link rel="alternate" hreflang="ko" href={alts.ko} />}
     <link rel="alternate" hreflang="x-default" href={alts.xDefault} />
 
     <meta property="og:title" content={title} />
@@ -124,8 +125,10 @@ const jsonLd = {
       gtag('config', 'G-HXM22WWPKP');
     </script>
 
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)}></script>
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbLd)}></script>
+    {!customStructuredData && <>
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)}></script>
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbLd)}></script>
+    </>}
 
     <script is:inline>
       (function () {

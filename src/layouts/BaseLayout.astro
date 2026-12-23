@@ -112,19 +112,6 @@ const jsonLd = {
     <meta property="og:locale" content={ogLocale[lang] ?? lang} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXX" />
-    <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script>
-
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-HXM22WWPKP');
-    </script>
-
     {!customStructuredData && <>
       <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)}></script>
       <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbLd)}></script>
@@ -150,5 +137,167 @@ const jsonLd = {
       <slot />
     </main>
     <Footer />
+    <script is:inline>
+      (function () {
+        if (window.parent !== window) return;
+
+        var preferenceKey = 'biff-cookie-preferences';
+        var disableKey = 'ga-disable-G-HXM22WWPKP';
+        var frame = null;
+        var pageActive = true;
+        var storageFailed = false;
+        var startRequested = false;
+        var consentActive = false;
+        var viewClaimed = false;
+        var attempts = 0;
+        var loadTimer = null;
+        var retryTimer = null;
+        var maxAttempts = 2;
+
+        function hasConsent() {
+          if (storageFailed) return false;
+          try {
+            var preferences = JSON.parse(localStorage.getItem(preferenceKey) || '{}');
+            return !!preferences && preferences.analytics === true;
+          } catch (e) {
+            return false;
+          }
+        }
+
+        function cancelRetry() {
+          if (retryTimer === null) return;
+          clearTimeout(retryTimer);
+          retryTimer = null;
+        }
+
+        function clearLoadTimer() {
+          if (loadTimer === null) return;
+          clearTimeout(loadTimer);
+          loadTimer = null;
+        }
+
+        function removeFrame() {
+          clearLoadTimer();
+          if (!frame) return;
+          try {
+            frame.contentWindow[disableKey] = true;
+          } catch (e) {
+            // A navigated frame can lose same-origin access.
+          }
+          frame.remove();
+          frame = null;
+          startRequested = false;
+        }
+
+        function clearAnalyticsCookies() {
+          var host = location.hostname;
+          var domains = [''];
+          if (host === 'biffsquarebusan.com' || host.endsWith('.biffsquarebusan.com')) {
+            if (host !== 'biffsquarebusan.com') domains.push('; Domain=' + host);
+            domains.push('; Domain=biffsquarebusan.com');
+          }
+          try {
+            ['_ga', '_ga_HXM22WWPKP'].forEach(function (name) {
+              domains.forEach(function (domain) {
+                document.cookie = name + '=; Max-Age=0; Path=/' + domain;
+              });
+            });
+          } catch (e) {}
+        }
+
+        function claimPageView(event) {
+          if (event.currentTarget !== frame || !event.detail || !startRequested ||
+              !pageActive || !hasConsent() || viewClaimed) return;
+          // Claim synchronously so a replacement frame cannot send this visit twice.
+          viewClaimed = true;
+          event.detail.accepted = true;
+        }
+
+        function handleFrameFailure() {
+          removeFrame();
+          if (!hasConsent()) {
+            applyAnalyticsPreference();
+            return;
+          }
+          if (!pageActive || navigator.onLine === false || attempts >= maxAttempts) return;
+
+          retryTimer = setTimeout(function () {
+            retryTimer = null;
+            applyAnalyticsPreference();
+          }, 1000);
+        }
+
+        function applyAnalyticsPreference() {
+          if (!hasConsent()) {
+            consentActive = false;
+            cancelRetry();
+            removeFrame();
+            clearAnalyticsCookies();
+            return;
+          }
+          if (!consentActive) {
+            consentActive = true;
+            attempts = 0;
+          }
+          if (!pageActive || document.prerendering || navigator.onLine === false ||
+              frame || retryTimer !== null || attempts >= maxAttempts) return;
+
+          attempts += 1;
+          frame = document.createElement('iframe');
+          frame.src = '/en/analytics-frame/';
+          frame.title = 'Analytics';
+          frame.hidden = true;
+          frame.setAttribute('aria-hidden', 'true');
+          frame.referrerPolicy = 'no-referrer';
+          frame.addEventListener('biff:analytics-claim-page-view', claimPageView);
+          loadTimer = setTimeout(handleFrameFailure, 10000);
+          document.body.appendChild(frame);
+        }
+
+        window.addEventListener('message', function (event) {
+          if (!frame || event.source !== frame.contentWindow || event.origin !== location.origin) return;
+          if (!hasConsent() || !pageActive) {
+            applyAnalyticsPreference();
+            return;
+          }
+          if (event.data === 'biff:analytics-ready' && !startRequested) {
+            if (navigator.onLine === false) {
+              handleFrameFailure();
+              return;
+            }
+            startRequested = true;
+            frame.contentWindow.postMessage('biff:analytics-start', location.origin);
+          } else if (event.data === 'biff:analytics-started' && startRequested) {
+            clearLoadTimer();
+          } else if (event.data === 'biff:analytics-error' && startRequested && loadTimer !== null) {
+            handleFrameFailure();
+          }
+        });
+
+        window.addEventListener('biff-cookie-preferences-change', function (event) {
+          storageFailed = !!(event.detail && event.detail.storageFailed);
+          applyAnalyticsPreference();
+        });
+        window.addEventListener('storage', function (event) {
+          if (event.key === preferenceKey || event.key === null) applyAnalyticsPreference();
+        });
+        window.addEventListener('online', applyAnalyticsPreference);
+        window.addEventListener('pagehide', function () {
+          pageActive = false;
+          cancelRetry();
+          removeFrame();
+        });
+        window.addEventListener('pageshow', function (event) {
+          pageActive = true;
+          if (event.persisted) {
+            viewClaimed = false;
+            attempts = 0;
+          }
+          applyAnalyticsPreference();
+        });
+        document.addEventListener('prerenderingchange', applyAnalyticsPreference, {once: true});
+        applyAnalyticsPreference();
+      })();
+    </script>
   </body>
 </html>

@@ -124,6 +124,15 @@ const alternatesOverride = { en: canonical, xDefault: canonical };
               {s.bullets.map((b: string) => <li>{b}</li>)}
             </ul>
           )}
+          {topicKey === 'gettingThere' && s.heading === 'From Busan Station (KTX)' && (
+            <div class="rail-booking">
+              <p>Use Trip.com to book the Seoul to Busan Station rail leg. Take Busan Metro Line 1 separately to Jagalchi Station, then walk from Exit 7. BIFF Square is free to visit and requires no admission ticket.</p>
+              <a class="rail-booking-link" href="https://www.trip.com/trains/korail/route/seoul-to-busan/?Allianceid=7974128&amp;SID=300882170&amp;trip_sub1=biffsquarebusan&amp;trip_sub3=D22536229" rel="sponsored" aria-describedby="rail-booking-disclosure">
+                Check Seoul–Busan KTX tickets on Trip.com
+              </a>
+              <p id="rail-booking-disclosure">Affiliate disclosure. If you book through this link, this guide may earn a commission.</p>
+            </div>
+          )}
         </section>
       ))}
 
@@ -159,3 +168,55 @@ const alternatesOverride = { en: canonical, xDefault: canonical };
     </div>
   </article>
 </BaseLayout>
+
+<style>
+  .rail-booking {
+    margin-top: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    background: var(--card-bg);
+    color: var(--text-primary);
+  }
+
+  .rail-booking-link {
+    display: flex;
+    box-sizing: border-box;
+    min-height: 64px;
+    width: 100%;
+    margin: 0.75rem 0 0.5rem;
+    padding: 0.75rem 1rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    background: #124431;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .rail-booking-link:hover {
+    background: #0d3325;
+    text-decoration: underline;
+  }
+
+  .rail-booking-link:focus-visible {
+    outline: 3px solid var(--text-primary);
+    outline-offset: 3px;
+  }
+
+  #rail-booking-disclosure {
+    font-size: 0.875rem;
+  }
+
+  @media (min-width: 640px) {
+    .rail-booking-link {
+      width: fit-content;
+      min-width: 280px;
+      max-width: 100%;
+    }
+  }
+</style>

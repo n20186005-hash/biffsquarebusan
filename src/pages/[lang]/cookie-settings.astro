@@ -34,14 +34,15 @@ const toggles = [
               </div>
               <div class="text-sm mt-1" style="color: var(--text-secondary);">{t.desc}</div>
             </div>
-            <button type="button" class={`cookie-toggle ${t.locked ? 'active' : ''}`} data-locked={t.locked ? '1' : '0'} aria-label={t.title}></button>
+            <button type="button" class={`cookie-toggle ${t.locked ? 'active' : ''}`} data-preference={t.id} disabled={t.locked} aria-pressed={t.locked ? 'true' : 'false'} aria-label={t.title}></button>
           </div>
         ))}
       </div>
 
       <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
         <button type="button" id="save-cookies" class="inline-flex w-full sm:w-auto justify-center px-8 py-3 rounded-full font-semibold text-white" style="background: var(--accent);">{c.save}</button>
-        <span id="saved-msg" class="text-sm hidden" style="color: var(--accent);">{c.saved}</span>
+        <span id="saved-msg" role="status" class="text-sm hidden" style="color: var(--accent);">{c.saved}</span>
+        <span id="save-cookies-error" role="alert" class="text-sm hidden">{c.saveError}</span>
       </div>
     </div>
   </section>
@@ -49,15 +50,185 @@ const toggles = [
 
 <script is:inline>
   (function () {
-    var toggles = document.querySelectorAll('.cookie-toggle');
-    toggles.forEach(function (el) {
-      if (el.getAttribute('data-locked') === '1') return;
-      el.addEventListener('click', function () { el.classList.toggle('active'); });
-    });
+    var preferenceKey = 'biff-cookie-preferences';
+    var toggles = document.querySelectorAll('.cookie-toggle[data-preference]:not(:disabled)');
     var save = document.getElementById('save-cookies');
     var msg = document.getElementById('saved-msg');
-    if (save && msg) {
-      save.addEventListener('click', function () { msg.classList.remove('hidden'); });
+    var error = document.getElementById('save-cookies-error');
+    var preferences = normalizePreferences(null);
+    var changes = {};
+
+    function normalizePreferences(value) {
+      if (!value || typeof value !== 'object') {
+        return {analytics: false, marketing: false, analyticsDenials: null};
+      }
+      var denials = value.analyticsDenials;
+      return {
+        analytics: value.analytics === true,
+        marketing: value.marketing === true,
+        analyticsDenials: denials === null || (Number.isSafeInteger(denials) && denials >= 0)
+          ? denials
+          : 0
+      };
     }
+
+    function readPreferences() {
+      var raw = localStorage.getItem(preferenceKey);
+      try {
+        return normalizePreferences(JSON.parse(raw));
+      } catch (e) {
+        return normalizePreferences(null);
+      }
+    }
+
+    function setPressed(toggle, enabled) {
+      toggle.setAttribute('aria-pressed', String(enabled));
+      toggle.classList.toggle('active', enabled);
+    }
+
+    function syncPreferences(current) {
+      var grant = changes.analytics;
+      if (grant && grant.enabled &&
+          (grant.denials !== current.analyticsDenials || (preferences.analytics && !current.analytics))) {
+        delete changes.analytics;
+      }
+      preferences = current;
+      toggles.forEach(function (toggle) {
+        var name = toggle.dataset.preference;
+        var change = changes[name];
+        setPressed(toggle, change ? change.enabled : current[name]);
+      });
+    }
+
+    function handleStorageFailure() {
+      try {
+        localStorage.removeItem(preferenceKey);
+      } catch (e) {}
+      changes = {};
+      syncPreferences(normalizePreferences(null));
+      window.dispatchEvent(new CustomEvent('biff-cookie-preferences-change', {
+        detail: {storageFailed: true}
+      }));
+      msg.classList.add('hidden');
+      error.classList.remove('hidden');
+    }
+
+    function refreshPreferences() {
+      try {
+        syncPreferences(readPreferences());
+        return true;
+      } catch (e) {
+        handleStorageFailure();
+        return false;
+      }
+    }
+
+    function persistChanges() {
+      syncPreferences(readPreferences());
+      var keys = Object.keys(changes);
+      if (keys.length === 0) return;
+
+      var next = Object.assign({}, preferences);
+      keys.forEach(function (name) {
+        next[name] = changes[name].enabled;
+      });
+      if (changes.analytics && !changes.analytics.enabled) {
+        // Invalidate grants still pending in another tab, even if analytics was already off.
+        next.analyticsDenials = ((next.analyticsDenials || 0) + 1) % Number.MAX_SAFE_INTEGER;
+      }
+      localStorage.setItem(preferenceKey, JSON.stringify(next));
+      changes = {};
+      syncPreferences(next);
+    }
+
+    function withPreferenceLock(action) {
+      if (navigator.locks) return navigator.locks.request(preferenceKey, action);
+
+      // A readwrite transaction also serializes saves across tabs on older browsers.
+      return new Promise(function (resolve, reject) {
+        var request = indexedDB.open(preferenceKey, 1);
+        var blocked = false;
+        request.onupgradeneeded = function () {
+          request.result.createObjectStore('writes');
+        };
+        request.onerror = function () { reject(request.error); };
+        request.onblocked = function () {
+          blocked = true;
+          reject(new Error('Cookie preference storage is blocked'));
+        };
+        request.onsuccess = function () {
+          var db = request.result;
+          if (blocked) {
+            db.close();
+            return;
+          }
+
+          try {
+            var failure;
+            var transaction = db.transaction('writes', 'readwrite');
+            transaction.oncomplete = function () { db.close(); resolve(); };
+            transaction.onabort = function () { db.close(); reject(failure || transaction.error); };
+            transaction.objectStore('writes').get(preferenceKey).onsuccess = function () {
+              try {
+                action();
+              } catch (e) {
+                failure = e;
+                transaction.abort();
+              }
+            };
+          } catch (e) {
+            db.close();
+            reject(e);
+          }
+        };
+      });
+    }
+
+    toggles.forEach(function (toggle) {
+      toggle.addEventListener('click', function () {
+        if (save.disabled) return;
+        var name = toggle.dataset.preference;
+        var enabled = toggle.getAttribute('aria-pressed') !== 'true';
+        var wasEnabled = preferences[name];
+        if (!refreshPreferences()) return;
+
+        if (enabled === preferences[name] && !(name === 'analytics' && wasEnabled && !enabled)) {
+          delete changes[name];
+        } else {
+          changes[name] = {enabled: enabled, denials: preferences.analyticsDenials};
+        }
+        setPressed(toggle, enabled);
+        msg.classList.add('hidden');
+        error.classList.add('hidden');
+      });
+    });
+
+    save.addEventListener('click', async function () {
+      if (save.disabled) return;
+      save.disabled = true;
+      try {
+        await withPreferenceLock(persistChanges);
+        window.dispatchEvent(new Event('biff-cookie-preferences-change'));
+        error.classList.add('hidden');
+        msg.classList.remove('hidden');
+      } catch (e) {
+        handleStorageFailure();
+      } finally {
+        save.disabled = false;
+      }
+    });
+
+    window.addEventListener('storage', function (event) {
+      if (event.key !== preferenceKey && event.key !== null) return;
+      if (event.newValue === null && changes.analytics && changes.analytics.enabled) {
+        delete changes.analytics;
+      }
+      refreshPreferences();
+    });
+    window.addEventListener('pageshow', refreshPreferences);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') refreshPreferences();
+    });
+    refreshPreferences();
   })();
 </script>

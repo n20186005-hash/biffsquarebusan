@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "BIFF Square Busan – Street Food, Directions & Travel Guide",
-    "description": "Plan your visit to BIFF Square (BIFF광장) in Busan: street food, how to get there from Jagalchi Station, opening hours, the Star Road handprints and nearby Gukje Market. A complete non-profit visitor guide."
+    "description": "Plan your visit to BIFF Square (BIFF광장) in Busan: street food, how to get there from Jagalchi Station, opening hours, the Star Road handprints and nearby Gukje Market. An independent visitor guide."
   },
   "topicLinksNote": "available in English",
   "header": {
@@ -22,8 +22,8 @@
     "toggleTheme": "Toggle theme"
   },
   "nonprofitBanner": {
-    "text": "This is an independent, non-profit guide compiled by travel enthusiasts to provide the most objective information about visiting BIFF Square. It is free, and we are affiliated with no organization.",
-    "dataSource": "All attraction information on this site is cross-checked against public materials from the Korea Tourism Organization (VisitKorea), the Busan Metropolitan City and Jung-gu District Office, with no commercial recommendations."
+    "text": "This is an independent guide compiled by travel enthusiasts to provide the most objective information about visiting BIFF Square. It is free, and we are unaffiliated with government agencies or official organizations.",
+    "dataSource": "All attraction information on this site is cross-checked against public materials from the Korea Tourism Organization (VisitKorea), the Busan Metropolitan City and Jung-gu District Office."
   },
   "mission": {
     "title": "Our Mission",
@@ -70,15 +70,16 @@
     ],
     "navCta": { "label": "📍 Navigate", "href": "#transport" },
     "photoCta": { "label": "📸 Photo spots", "href": "#gallery" },
-    "liveInfo": { "weather": "Current weather", "sunset": "Today's sunset" },
+    "liveInfo": { "weather": "Busan forecast (KMA)", "sunset": "Busan sunset times (KASI)" },
     "sunsetPlanner": {
-      "eyebrow": "Golden Hour Calculator · Light Tool",
+      "eyebrow": "Golden Hour Planner · Photography",
       "title": "Based on today's sunset, we suggest arriving about 60 minutes earlier to catch both the softest diffuse light and the blue-hour sky — ideal for photographing the Star Road handprints and the Nampo-dong streetscape.",
       "note": "The square is surrounded by tall buildings and neon; light is warmest from afternoon to dusk. On festival weekends (October) or holidays, allow extra time to avoid the crowds.",
       "seaGlare": "Night-light note: BIFF Square sits at the commercial heart of Nampo-dong. After dark, neon and shop lights are dense, making it a golden window for cinematic street shots and portraits; for handheld night photography, raise the ISO or use stabilization.",
       "arriveLabel": "Suggested arrival",
       "blueHourLabel": "Blue hour",
-      "lightCaption": "Light calculated live by Open-Meteo"
+      "arriveTiming": "About 60 min before sunset",
+      "blueHourTiming": "Just after sunset"
     }
   },
   "quickFactsDashboard": {
@@ -537,7 +538,7 @@
   },
   "footer": {
     "siteName": "BIFF Square (BIFF광장)",
-    "rights": "© 2026 BIFF Square Guide — an independent non-profit attraction information project. All rights reserved.",
+    "rights": "© 2026 BIFF Square Guide — an independent attraction information project. All rights reserved.",
     "mission": {
       "title": "Our Mission",
       "text": "So that every traveler coming to Busan can experience this street corner that gave birth to the Busan International Film Festival, we have organized scattered official information into this guide — only to give you the purest film culture, Star Road and urban stroll."
@@ -557,26 +558,26 @@
       { "name": "Busan Metropolitan City · Busan International Film Festival official feature", "url": "https://www.busan.go.kr/eng/bsfilm03" },
       { "name": "Busan International Film Festival (BIFF) official website · primary archive", "url": "https://www.biff.kr/eng/" }
     ],
-    "disclaimer": "This website is an independent non-profit visitor information project. We are affiliated with no government agency or official organization.",
-    "dataSource": "All attraction information referenced on this site is cross-checked against public materials from the Korea Tourism Organization (VisitKorea), Busan Metropolitan City and Jung-gu District Office, with no commercial recommendations.",
+    "disclaimer": "This website is an independent visitor information project. We are affiliated with no government agency or official organization. The guide is free to read and may earn a commission from clearly marked affiliate links.",
+    "dataSource": "All attraction information referenced on this site is cross-checked against public materials from the Korea Tourism Organization (VisitKorea), Busan Metropolitan City and Jung-gu District Office.",
     "dataSourceLabel": "Data Source"
   },
   "privacy": {
     "title": "Privacy Policy",
-    "lastUpdated": "Last updated: June 2026",
+    "lastUpdated": "Last updated: December 2026",
     "sections": [
       { "heading": "1. Information Collection", "content": "We generally do not actively collect users' personal identity information. Any information you provide via contact forms or email will be kept strictly confidential." },
       { "heading": "2. Use of Information", "content": "Information we collect is used only to provide, maintain and improve our services and to communicate with you. We will not sell or share your personal information with third parties for marketing purposes." },
-      { "heading": "3. Cookies & Tracking", "content": "We use cookies and similar tracking technologies to record activity on the site and store certain information. You can instruct your browser to refuse all cookies or to alert you when a cookie is sent." },
+      { "heading": "3. Cookies & Tracking", "content": "We load Google Analytics only if you enable Analytics Cookies and save your choice in Cookie Settings. You can withdraw consent there at any time. If you follow a Trip.com affiliate link, it includes referral identifiers. Once you open Trip.com, its own privacy and cookie policies apply." },
       { "heading": "4. Data Security", "content": "Your data security matters to us. We take commercially reasonable measures to protect your personal data, though no internet transmission is 100% secure." }
     ]
   },
   "terms": {
     "title": "Terms of Service",
-    "lastUpdated": "Last updated: June 2026",
+    "lastUpdated": "Last updated: December 2026",
     "sections": [
       { "heading": "1. Acceptance of Terms", "content": "By accessing and using this website, you agree to be bound by these terms. If you disagree with any part, do not use the service." },
-      { "heading": "2. Use of Service", "content": "This website is an independent non-profit visitor information project. The information provided is for general informational purposes only. You agree to use the site responsibly and lawfully." },
+      { "heading": "2. Use of Service", "content": "This website is an independent visitor information project. The information provided is for general informational purposes only. You agree to use the site responsibly and lawfully. The Trip.com rail booking link is optional. Trip.com handles the booking and its terms apply. The link covers the Seoul to Busan Station rail leg only. BIFF Square is free to visit." },
       { "heading": "3. Intellectual Property", "content": "All content on this site, including text, images and logos, unless otherwise stated, is the property of the site owner. Unauthorized use, reproduction or distribution is strictly prohibited." },
       { "heading": "4. Limitation of Liability", "content": "We are not liable for any direct, indirect, incidental or consequential damages arising from the use or inability to use this site or the information contained in it." }
     ]
@@ -586,9 +587,10 @@
     "description": "Manage your cookie preferences.",
     "essential": { "title": "Strictly Necessary Cookies", "description": "Required for basic site function.", "badge": "Always active" },
     "analytics": { "title": "Analytics Cookies", "description": "Help us understand how visitors interact with the site." },
-    "marketing": { "title": "Marketing Cookies", "description": "Used to track visitors across sites." },
+    "marketing": { "title": "Marketing Cookies", "description": "This preference is saved on this site. Trip.com manages its own cookies." },
     "save": "Save preferences",
-    "saved": "Preferences saved!"
+    "saved": "Preferences saved!",
+    "saveError": "Preferences could not be saved in this browser."
   },
   "faq": {
     "title": "Frequently Asked Questions",
@@ -763,7 +765,7 @@
         "text": "BIFF Square did not erase the film prehistory, but through handprints, the carpet and signs lets the public, while visiting, realize what this land has gone through.",
         "items": [
           "Story depth and pilgrimage experience complete at the same place.",
-          "This is exactly the value a non-profit science site should amplify."
+          "This is exactly the value an independent educational guide should amplify."
         ]
       }
     ]

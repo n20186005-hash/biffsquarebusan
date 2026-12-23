@@ -22,8 +22,8 @@
     "toggleTheme": "切换主题"
   },
   "nonprofitBanner": {
-    "text": "这是由热心旅行者整理的非营利独立指南，旨在提供最客观的 BIFF 广场游览信息，不收取任何费用，也不隶属于任何机构。",
-    "dataSource": "本站所有景点信息，均对照考证自韩国旅游发展局（VisitKorea）、釜山广域市与中区厅公开资料，不含任何商业性推荐。"
+    "text": "这是由热心旅行者整理的独立指南，旨在提供最客观的 BIFF 广场游览信息，不收取任何费用，也不隶属于任何政府机构或官方组织。",
+    "dataSource": "本站所有景点信息，均对照考证自韩国旅游发展局（VisitKorea）、釜山广域市与中区厅公开资料。"
   },
   "mission": {
     "title": "我们的使命",
@@ -70,15 +70,16 @@
     ],
     "navCta": { "label": "📍 导航前往", "href": "#transport" },
     "photoCta": { "label": "📸 查看拍照机位", "href": "#gallery" },
-    "liveInfo": { "weather": "当前天气", "sunset": "今日日落" },
+    "liveInfo": { "weather": "釜山天气预报（韩国气象厅）", "sunset": "釜山日落时间（韩国天文研究院）" },
     "sunsetPlanner": {
-      "eyebrow": "Golden Hour Calculator · 光影工具",
+      "eyebrow": "黄金时段拍摄指南",
       "title": "以今日日落为基准，建议提前 60 分钟抵达广场，能同时捕捉最柔和的漫射光与蓝调天空，最适合拍摄星光大道手印铜板与南浦洞街景。",
       "note": "广场四周高楼与霓虹较多，午后至黄昏光线最温暖；若逢电影节（10 月）或周末，请再额外预留错峰时间。",
       "seaGlare": "夜景提示（Night Lights）：BIFF 广场地处南浦洞商业核心，入夜后霓虹与商铺灯光密集，是拍摄电影感街景与人像的黄金时段；夜间手持拍摄建议提高 ISO 或借助稳定设备。",
       "arriveLabel": "建议抵达",
       "blueHourLabel": "蓝调时刻",
-      "lightCaption": "光影由 Open-Meteo 实时计算"
+      "arriveTiming": "日落前约 60 分钟",
+      "blueHourTiming": "日落后不久"
     }
   },
   "quickFactsDashboard": {
@@ -537,7 +538,7 @@
   },
   "footer": {
     "siteName": "BIFF 广场（BIFF Square · BIFF광장）",
-    "rights": "© 2026 BIFF 广场科普指南 — 独立非营利景点信息项目。保留所有权利。",
+    "rights": "© 2026 BIFF 广场科普指南 — 独立景点信息项目。保留所有权利。",
     "mission": {
       "title": "我们的使命",
       "text": "为了让每一位来到釜山的旅客都不错过这片孕育釜山国际电影节的街角，我们把零散的官方信息整理成这份指南，只为给你最纯粹的电影文化、星光大道与城市漫步体验。"
@@ -557,13 +558,13 @@
       { "name": "釜山广域市市政厅（Busan Metropolitan City）· 釜山国际电影节官方专题", "url": "https://www.busan.go.kr/eng/bsfilm03" },
       { "name": "釜山国际电影节（BIFF）官方网站 · 一手文献资料库", "url": "https://www.biff.kr/eng/" }
     ],
-    "disclaimer": "本网站是一个独立的非营利游客信息项目。我们与任何政府机构或官方组织均无隶属关系。",
-    "dataSource": "本站引用的景点信息，均对照考证自韩国旅游发展局（VisitKorea）、釜山广域市与中区厅公开资料，不含任何商业性推荐。",
+    "disclaimer": "本网站是一个独立的游客信息项目。我们与任何政府机构或官方组织均无隶属关系。 本指南可免费阅读，可能从明确标注的推广链接获得佣金。",
+    "dataSource": "本站引用的景点信息，均对照考证自韩国旅游发展局（VisitKorea）、釜山广域市与中区厅公开资料。",
     "dataSourceLabel": "数据源 · Data Source"
   },
   "privacy": {
     "title": "隐私政策",
-    "lastUpdated": "最后更新：2026 年 6 月",
+    "lastUpdated": "最后更新：2026 年 12 月",
     "sections": [
       {
         "heading": "1. 信息收集",
@@ -575,7 +576,7 @@
       },
       {
         "heading": "3. Cookie 与追踪",
-        "content": "我们使用 Cookie 及类似的追踪技术来记录网站上的活动并保存某些信息。您可以指示浏览器拒绝所有 Cookie，或在发送 Cookie 时发出提醒。"
+        "content": "仅在您于 Cookie 设置中开启分析 Cookie 并保存后，本站才会加载 Google Analytics。您可随时在该页面撤回同意。Trip.com 推广链接带有推荐标识。打开 Trip.com 后，适用其自身的隐私政策及 Cookie 政策。"
       },
       {
         "heading": "4. 数据安全",
@@ -585,7 +586,7 @@
   },
   "terms": {
     "title": "服务条款",
-    "lastUpdated": "最后更新：2026 年 6 月",
+    "lastUpdated": "最后更新：2026 年 12 月",
     "sections": [
       {
         "heading": "1. 条款接受",
@@ -593,7 +594,7 @@
       },
       {
         "heading": "2. 服务使用",
-        "content": "本网站是一个独立的非营利游客信息项目。所提供的信息仅用于一般信息目的。您同意以负责任且合法的方式使用本网站。"
+        "content": "本网站是一个独立的游客信息项目。所提供的信息仅用于一般信息目的。您同意以负责任且合法的方式使用本网站。 Trip.com 铁路预订为可选服务，由 Trip.com 处理并适用其条款。此链接仅涵盖首尔至釜山站的铁路行程。BIFF 广场免费开放。"
       },
       {
         "heading": "3. 知识产权",
@@ -619,10 +620,11 @@
     },
     "marketing": {
       "title": "营销 Cookie",
-      "description": "用于跨网站追踪访客。"
+      "description": "该偏好保存在本站。Trip.com 自行管理其 Cookie。"
     },
     "save": "保存偏好",
-    "saved": "偏好已保存！"
+    "saved": "偏好已保存！",
+    "saveError": "此浏览器未能保存偏好。"
   },
   "faq": {
     "title": "常见问题",
@@ -827,7 +829,7 @@
         "text": "BIFF 广场没有抹去电影的前史，反而通过手印、红毯与说明系统，让公众在游览时也意识到这片土地曾经历过什么。",
         "items": [
           "故事深度与朝圣体验在同一地点完成。",
-          "这正是非营利科普网站最适合放大的价值。"
+          "这正是独立科普指南最适合放大的价值。"
         ]
       }
     ]

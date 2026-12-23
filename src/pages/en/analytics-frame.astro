@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Analytics</title>
+  </head>
+  <body>
+    <script is:inline>
+      (function () {
+        if (window.parent === window || window.parent !== window.top) return;
+
+        var id = 'G-HXM22WWPKP';
+        var origin = location.origin;
+        var preferenceKey = 'biff-cookie-preferences';
+        var disableKey = 'ga-disable-' + id;
+        var started = false;
+        window[disableKey] = true;
+
+        function hasConsent() {
+          try {
+            var preferences = JSON.parse(localStorage.getItem(preferenceKey) || '{}');
+            return !!preferences && preferences.analytics === true;
+          } catch (e) {
+            return false;
+          }
+        }
+
+        function cleanUrl(value) {
+          try {
+            var url = new URL(value);
+            if (url.protocol !== 'https:' && url.protocol !== 'http:') return '';
+            return url.origin + (url.origin === origin ? url.pathname : '/');
+          } catch (e) {
+            return '';
+          }
+        }
+
+        function getParentPage() {
+          try {
+            var current = window.parent.location;
+            if (current.origin !== origin || current.pathname === location.pathname) return null;
+            return {
+              page_location: cleanUrl(current.href),
+              page_title: window.parent.document.title,
+              page_referrer: cleanUrl(window.parent.document.referrer)
+            };
+          } catch (e) {
+            return null;
+          }
+        }
+
+        window.addEventListener('message', function (event) {
+          if (event.origin !== origin || event.source !== window.parent ||
+              event.data !== 'biff:analytics-start' || started || !hasConsent()) return;
+
+          var page = getParentPage();
+          if (!page || !page.page_location) return;
+          started = true;
+          window[disableKey] = false;
+          window.dataLayer = [];
+          function gtag() { window.dataLayer.push(arguments); }
+
+          gtag('consent', 'default', {
+            analytics_storage: 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied'
+          });
+          gtag('consent', 'update', { analytics_storage: 'granted' });
+          gtag('js', new Date());
+          gtag('config', id, Object.assign({send_page_view: false}, page));
+
+          var script = document.createElement('script');
+          script.async = true;
+          script.referrerPolicy = 'no-referrer';
+          script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+          function reportFailure() {
+            window[disableKey] = true;
+            window.parent.postMessage('biff:analytics-error', origin);
+          }
+
+          script.addEventListener('load', function () {
+            var owner = window.frameElement;
+            if (!owner || window[disableKey] || !hasConsent()) return;
+            if (navigator.onLine === false) {
+              reportFailure();
+              return;
+            }
+
+            var claim = {accepted: false};
+            owner.dispatchEvent(new CustomEvent('biff:analytics-claim-page-view', {detail: claim}));
+            if (claim.accepted) {
+              gtag('event', 'page_view', Object.assign({send_to: id}, page));
+            }
+            window.parent.postMessage('biff:analytics-started', origin);
+          });
+          script.addEventListener('error', reportFailure);
+          document.head.appendChild(script);
+        });
+
+        window.addEventListener('storage', function (event) {
+          if ((event.key === preferenceKey || event.key === null) && !hasConsent()) {
+            window[disableKey] = true;
+          }
+        });
+        window.addEventListener('pagehide', function () { window[disableKey] = true; });
+
+        if (hasConsent() && getParentPage()) window.parent.postMessage('biff:analytics-ready', origin);
+      })();
+    </script>
+  </body>
+</html>

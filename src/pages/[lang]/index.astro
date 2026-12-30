@@ -23,11 +23,13 @@ import BudgetCalculator from '../../components/BudgetCalculator.astro';
 import FAQ from '../../components/FAQ.astro';
 import { getI18n, languagesList } from '../../i18n/ui';
 
+import { travelMap, travelMapPath } from '../../data/travel-map';
+
 export function getStaticPaths() {
   return languagesList.map((lang) => ({ params: { lang } }));
 }
 
-const { messages } = getI18n(Astro.url);
+const { lang, messages } = getI18n(Astro.url);
 const faq = messages.faq;
 const faqLd = (() => {
   const categories = faq?.categories ?? [];
@@ -58,6 +60,11 @@ const faqLd = (() => {
   <DeepDive />
   <Transport />
   <TopicLinks />
+  <div class="max-w-6xl mx-auto px-4 py-3">
+    <a class="inline-flex min-h-12 w-full items-center justify-center rounded-xl border px-4 py-2 text-base font-semibold underline focus-visible:outline-2 focus-visible:outline-offset-4 sm:w-auto"
+      style="background: var(--card-bg); border-color: var(--border-color); color: var(--text-primary);"
+      href={`/${lang}/${travelMapPath}/`}>{travelMap[lang as keyof typeof travelMap].nav}</a>
+  </div>
   <RouteSequence />
   <BudgetCalculator />
   <HiddenRules />

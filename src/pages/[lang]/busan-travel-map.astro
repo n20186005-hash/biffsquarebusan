@@ -1,0 +1,229 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { places } from '../../data/nearby';
+import { mapGroups, travelMap, travelMapPath } from '../../data/travel-map';
+import { buildAlternates, htmlLangAttr, languagesList } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return languagesList.map((lang) => ({ params: { lang }, props: { lang } }));
+}
+
+const { lang }: { lang: keyof typeof travelMap } = Astro.props;
+const ui = travelMap[lang];
+const nearbySlugs = new Set(places.map((place) => place.slug));
+const routes = ui.routes.map((route) => {
+  const { color, area: labelPosition, dash, points } = mapGroups[route.id as keyof typeof mapGroups];
+  const coordinates: Record<string, { x: number; y: number; label: string }> = points;
+  const stops = route.stops.map((stop) => ({ ...stop, ...coordinates[stop.id] }));
+  return { ...route, color, labelPosition, dash, stops };
+});
+
+const canonical = buildAlternates(travelMapPath)[lang];
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', '@id': canonical, name: ui.h1, description: ui.description, inLanguage: htmlLangAttr(lang) },
+    {
+      '@type': 'FAQPage',
+      '@id': canonical + '#faq',
+      inLanguage: htmlLangAttr(lang),
+      mainEntity: ui.faq.map(({ question, answer }) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
+    },
+  ],
+};
+---
+<BaseLayout title={ui.title} description={ui.description} path={travelMapPath} customStructuredData>
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)}></script>
+  <article class="itinerary">
+    <header class="guide-intro">
+      <a href={`/${lang}/`}>{ui.home}</a>
+      <h1>{ui.h1}</h1>
+      <p>{ui.intro}</p>
+    </header>
+
+    <section id="route-map" aria-labelledby="route-map-title">
+      <h2 id="route-map-title">{ui.map}</h2>
+      <div class="map-layout">
+        <figure>
+          <svg class="route-map" viewBox="0 0 660 560" width="660" height="560" role="img" aria-labelledby="schematic-title">
+            <title id="schematic-title">{ui.alt}</title>
+            <defs>
+              <pattern id="sea-texture" width="40" height="34" patternUnits="userSpaceOnUse">
+                <path d="M3 22q5 -4 10 0t10 0" fill="none" stroke="#b5d4d8" stroke-width="1.5" />
+              </pattern>
+              <pattern id="land-texture" width="19" height="21" patternUnits="userSpaceOnUse">
+                <circle cx="6" cy="9" r="1.1" fill="#d8c9ad" />
+              </pattern>
+              <path id="mainland" d="M0 0H660V112Q610 122 601 159L587 194 586 244 558 266 554 294 518 310 504 337 470 354 440 353 415 385 380 389 374 366 335 369 301 351 275 367 254 383 235 395 220 421 229 449 217 463 202 461 196 486 203 501 188 520 169 498 157 476 162 446 143 436 130 407 128 366 111 344 81 355 65 334 60 297 34 275 0 289Z"/>
+              <path id="island" d="M258 401Q281 376 312 385L339 399 353 431 376 442 395 476 380 512 351 530 323 498 305 480 292 461 275 461 257 442 250 417Z"/>
+            </defs>
+            <rect width="660" height="560" fill="#e4f2f0" />
+            <rect width="660" height="560" fill="url(#sea-texture)" />
+            <g fill="#fbf1dc" stroke="#b29e7d" stroke-width="2" stroke-linejoin="round">
+              <path d="M0 280L35 274 53 294 61 341 67 404 47 458 28 499 0 510Z" />
+              <use href="#mainland" />
+              <use href="#island" />
+              <path d="M93 380Q114 382 124 406L97 487 80 501 64 482 69 447Z" fill="#e4e8c8" />
+            </g>
+            <g fill="url(#land-texture)">
+              <use href="#mainland" />
+              <use href="#island" />
+            </g>
+            <g class="map-drawing" fill="none" stroke="#a99674" stroke-width="2" stroke-linecap="round">
+              <path d="M188 237l28-43 13 19 20-37 31 52m-80-10 15 7 9-6m13-15 12 8 13-11M275 274l23-35 15 20 18-30 25 41m-62-19 9 7m21-15 8 8 6-5" />
+              <path d="M432 157l25-37 14 21 17-24 31 42m-69-26 8 7 8-5m17-9 6 7 8-5" />
+              <path d="M122 142l8-16 9 16m-18-6 9-16 11 16m-11 6v10m24-11 10-24 11 24m-11-1v13" />
+              <path d="M392 460l14 15h-25l-7-6h30m-13-23v22" stroke="#669398" />
+              <path d="M476 453l9 11h-24l-5-5h31m-13-19v19" stroke="#669398" />
+            </g>
+            <g fill="#365753" font-size="24" font-weight="700" text-anchor="middle">
+              <path d="M65 98V55m-12 13 12-17 12 17" stroke="#365753" stroke-width="3" fill="none" />
+              <text x="65" y="41">{ui.north}</text>
+              <text x="106" y="261" transform="rotate(-68 106 261)">{ui.river}</text>
+              <text x="510" y="521">{ui.sea}</text>
+            </g>
+            {routes.map((route) => (
+              <g>
+                <text class="area-label" x={route.labelPosition.x} y={route.labelPosition.y} text-anchor="middle">{route.area}</text>
+                <polyline fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"
+                  points={route.stops.map(({ x, y }) => `${x},${y}`).join(' ')} />
+                <polyline fill="none" stroke={route.color} stroke-width="6" stroke-dasharray={route.dash} stroke-linecap="round" stroke-linejoin="round"
+                  points={route.stops.map(({ x, y }) => `${x},${y}`).join(' ')} />
+                {route.stops.map(({ x, y, label }) => (
+                  <g transform={`translate(${x} ${y})`}>
+                    <circle r="16" fill={route.color} stroke="#fff" stroke-width="2.5" />
+                    <text class="map-number" y="8">{label}</text>
+                  </g>
+                ))}
+              </g>
+            ))}
+          </svg>
+          <figcaption>{ui.caption}</figcaption>
+        </figure>
+
+        <nav class="map-index" aria-labelledby="route-map-title">
+          {routes.map((route) => (
+            <div class="index-group">
+              <a class="index-route" href={`#${route.id}`}>
+                <span class="route-swatch" style={`--route-color: ${route.color}`} aria-hidden="true"></span>
+                {route.title}
+              </a>
+              <ol>
+                {route.stops.map((stop) => (
+                  <li><a href={`#${stop.id}`}>{stop.name}</a></li>
+                ))}
+              </ol>
+            </div>
+          ))}
+        </nav>
+      </div>
+    </section>
+
+    <section aria-labelledby="itineraries-title">
+      <h2 id="itineraries-title">{ui.headings.routes}</h2>
+      {routes.map((route) => (
+        <section class="route-card" id={route.id} aria-labelledby={`${route.id}-title`}>
+          <h3 id={`${route.id}-title`}>{route.title}</h3>
+          <p class="route-duration">{route.duration}</p>
+          <p>{route.intro}</p>
+          <ol class="stop-list">
+            {route.stops.map((stop) => (
+              <li id={stop.id}>
+                <h4>
+                  {stop.id === 'biff-square'
+                    ? <a href={`/${lang}/`}>{stop.name}</a>
+                    : nearbySlugs.has(stop.id)
+                      ? <a href={`/${lang}/nearby/${stop.id}/`}>{stop.name}</a>
+                      : stop.name}
+                </h4>
+                <dl>
+                  <dt>{ui.labels.connection}</dt><dd>{stop.transfer}</dd>
+                  <dt>{ui.labels.duration}</dt><dd>{stop.duration}</dd>
+                  <dt>{ui.labels.visit}</dt><dd>{stop.visit}</dd>
+                </dl>
+              </li>
+            ))}
+          </ol>
+          <p>{route.plan}</p>
+          <ul class="source-list" aria-label={ui.labels.official}>
+            {route.sources.map(({ url, label }) => <li><a href={url}>{label}</a></li>)}
+          </ul>
+          <a class="back-link" href="#route-map">{ui.labels.back}</a>
+        </section>
+      ))}
+    </section>
+
+    <section class="travel-tips" aria-labelledby="tips-title">
+      <h2 id="tips-title">{ui.headings.tips}</h2>
+      {ui.tips.map(({ title, text }) => (
+        <div><h3>{title}</h3><p>{text}</p></div>
+      ))}
+      <ul class="source-list" aria-label={ui.labels.official}>
+        {ui.sources.map(({ url, label }) => <li><a href={url}>{label}</a></li>)}
+      </ul>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">{ui.headings.faq}</h2>
+      <div class="answers">
+        {ui.faq.map(({ question, answer }) => (
+          <details><summary>{question}</summary><p>{answer}</p></details>
+        ))}
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .itinerary { max-width: 73rem; margin-inline: auto; padding: 1.75rem clamp(1rem, 3vw, 2rem) 4rem; font-size: 1rem; line-height: 1.65; }
+  .guide-intro { max-width: 57rem; }
+  .guide-intro p { max-width: 68ch; font-size: 1.125rem; }
+  h1 { font-size: clamp(2rem, 5vw, 3.7rem); line-height: 1.12; margin-block: .5rem 1rem; }
+  h2 { font-size: clamp(1.45rem, 3vw, 2.25rem); line-height: 1.2; margin-block: 0 1rem; }
+  h3 { font-size: 1.3rem; font-weight: 700; line-height: 1.3; }
+  h4 { font-size: 1.1rem; font-weight: 700; line-height: 1.4; }
+  section { margin-top: 2.75rem; }
+  [id] { scroll-margin-top: 6rem; }
+  a { text-decoration: underline; text-underline-offset: .18em; overflow-wrap: anywhere; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; }
+  .guide-intro a, .back-link { display: inline-flex; min-height: 3rem; align-items: center; }
+  .map-layout { display: grid; gap: 1rem; align-items: start; }
+  figure { padding: .5rem; border: 1px solid var(--border-color); border-radius: 1rem; background: var(--card-bg); }
+  .route-map { display: block; width: 100%; height: auto; border-radius: .6rem; font-family: var(--font-body); }
+  figcaption { padding: .5rem; color: var(--text-secondary); }
+  .area-label { font-size: 23px; font-weight: 750; fill: #372e26; paint-order: stroke; stroke: #fbf1dc; stroke-width: 4px; stroke-linejoin: round; }
+  .map-number { fill: #fff; font-size: 24px; font-weight: 750; text-anchor: middle; }
+  .map-index { display: grid; gap: .65rem; }
+  .index-group { padding-inline: .85rem; border: 1px solid var(--border-color); border-radius: .75rem; background: var(--card-bg); }
+  .index-route { display: flex; align-items: center; gap: .6rem; min-height: 3rem; font-weight: 700; }
+  .route-swatch { width: 1.4rem; flex: 0 0 auto; border-top: 3px dashed var(--route-color); }
+  :global([data-theme="dark"]) .route-swatch { border-color: color-mix(in srgb, var(--route-color), white 60%); }
+  .map-index ol { list-style: decimal; padding: 0 0 .55rem 1.3rem; }
+  .map-index li a { display: inline-block; padding-block: .25rem; }
+  .route-card, .travel-tips { padding: clamp(.9rem, 3vw, 1.65rem); border-radius: 1rem; border: 1px solid var(--border-color); background: var(--card-bg); }
+  .route-card { margin-top: 1rem; }
+  .route-duration { margin-top: .2rem; font-weight: 650; color: var(--text-secondary); }
+  .route-card > p + p { margin-top: .6rem; }
+  .stop-list { list-style: decimal; padding-left: 1.4rem; margin-block: 1.3rem; }
+  .stop-list li { padding: .9rem 0 .95rem .2rem; border-top: 1px solid var(--border-color); }
+  .stop-list li::marker { font-weight: 700; }
+  dl { margin-top: .4rem; }
+  dt { font-weight: 650; color: var(--text-secondary); }
+  dd + dt { margin-top: .5rem; }
+  .source-list { display: flex; gap: .3rem 1rem; flex-wrap: wrap; margin-top: .7rem; }
+  .source-list a { display: inline-flex; align-items: center; min-height: 3rem; }
+  .travel-tips > div + div { margin-top: .85rem; }
+  .answers details { padding: .45rem .9rem; border-bottom: 1px solid var(--border-color); background: var(--card-bg); }
+  .answers summary { cursor: pointer; min-height: 3rem; padding-block: .6rem; font-weight: 700; }
+  .answers p { padding: .15rem 0 .7rem; }
+  @media (min-width: 52rem) {
+    .map-layout { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+    .map-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    dl { display: grid; grid-template-columns: minmax(7rem, 10rem) 1fr; gap: .25rem .65rem; }
+    dd + dt { margin-top: 0; }
+  }
+</style>

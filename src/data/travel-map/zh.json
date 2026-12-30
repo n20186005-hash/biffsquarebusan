@@ -1,0 +1,305 @@
+{
+  "title": "釜山旅游地图与五条自由行路线｜BIFF广场攻略",
+  "h1": "釜山旅游地图：从南浦市场到机张渔村的五条路线",
+  "description": "用釜山旅游地图选路线。对比南浦、乙淑岛、松岛、影岛和机张竹城的游览时长、公交换乘和票务，安排半日自由行。",
+  "nav": "釜山旅游地图",
+  "home": "BIFF广场攻略",
+  "intro": "市场、河口湿地和渔村分散在釜山各处。半天选一个片区，少换乘，多留些时间在景点。想逛吃看电影足迹就去南浦，想观鸟就去乙淑岛，想看海选松岛，带孩子选影岛，想慢慢逛渔村就去竹城。",
+  "map": "五条路线示意图",
+  "alt": "示意图标出西侧乙淑岛、中部南浦、西南松岛、东南影岛和东北机张竹城。",
+  "caption": "示意图放大了各片区的点位。实际步行和换乘方式请看下方行程。",
+  "north": "北",
+  "sea": "朝鲜海峡",
+  "river": "洛东江",
+  "titles": [
+    "釜山旅游地图：从南浦市场到机张渔村的五条路线",
+    "走出釜山市中心：洛东江河口与竹城渔村",
+    "冬日乙淑岛观鸟与釜山另外四条路线",
+    "从BIFF广场走到夜市：南浦慢游路线",
+    "从松岛湾到竹城渔港：五条釜山拍照路线",
+    "釜山自由行怎么走：五线换乘、用时与订票指南"
+  ],
+  "headings": {
+    "routes": "五条路线详情",
+    "tips": "釜山旅行贴士",
+    "faq": "常见问题"
+  },
+  "labels": {
+    "connection": "交通衔接",
+    "duration": "建议停留",
+    "visit": "时段与票务",
+    "official": "官方资料",
+    "back": "返回地图"
+  },
+  "tips": [
+    {
+      "title": "错峰与预约",
+      "text": "想避开午餐人流就早逛市场，想吃富平摊点就傍晚去。节假日坐缆车前先看天气与检修公告。湿地导览可提前问管理方，也确认当天可进入的范围。"
+    },
+    {
+      "title": "证件与备份",
+      "text": "出发前按护照签发地查询入境要求，离线保存电子行程、住宿地址和保险联络方式。"
+    },
+    {
+      "title": "交通、支付和网络",
+      "text": "去机张前看末班车。市场小摊备些韩元，大额消费可用银行卡。韩国插座为双圆孔，电压为220伏、频率60赫兹。把车站和景点的韩文名称存到手机里。"
+    },
+    {
+      "title": "海边与居民区",
+      "text": "湿地和海崖路段遵守封闭指示，留在护栏内。竹城是居民区，轻声走路并让出住户门口。报警拨112，消防和急救拨119，旅游咨询拨1330。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "只有三小时，选哪条？",
+      "answer": "从札嘎其市场步行去BIFF广场，再逛国际市场和富平罐头市场。冲着富平小吃摊去的话，傍晚出发。"
+    },
+    {
+      "question": "不租车能走完五条线吗？",
+      "answer": "可以。南浦步行，松岛和影岛坐公交，乙淑岛坐1号线到下端换公交，竹城坐东海线再换6路村巴。去竹城多留一点等车时间。"
+    },
+    {
+      "question": "什么时候适合去乙淑岛观鸟？",
+      "answer": "冬季是候鸟季。白天开始游览，带望远镜，出发前确认当天湿地开放范围。"
+    },
+    {
+      "question": "下雨带孩子去哪？",
+      "answer": "开馆时可把上午留给国立海洋博物馆。出发前核对展厅和活动预约规定，太宗台步行留到天气好的时候。"
+    }
+  ],
+  "sources": [
+    {
+      "label": "釜山公共交通",
+      "url": "https://www.visitbusan.net/index.do?lang_cd=en&menuCd=DOM_000000303012002000"
+    },
+    {
+      "label": "韩国签证门户",
+      "url": "https://www.visa.go.kr/"
+    },
+    {
+      "label": "韩国旅游发展局紧急联络指南",
+      "url": "https://english.visitkorea.or.kr/svc/faq/faqMainView.do?menuSn=404&pstSn=94"
+    },
+    {
+      "label": "韩国电压与移动通信",
+      "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140041"
+    }
+  ],
+  "routes": [
+    {
+      "id": "culture",
+      "title": "南浦人文线",
+      "area": "南浦",
+      "duration": "2.5–3.5小时",
+      "intro": "从港边走进电影街和市场，适合初访釜山、找电影足迹和吃街头小吃。",
+      "plan": "想赶富平傍晚出摊就下午出发，想轻松逛商铺就午餐前去。四处可自行步行，无需为路线预约。",
+      "sources": [
+        {
+          "label": "韩国旅游发展局南浦攻略",
+          "url": "https://english.visitkorea.or.kr/svc/whereToGo/hdrdslt/hdrdsltView.do?crsSn=349124"
+        }
+      ],
+      "stops": [
+        {
+          "id": "jagalchi-market",
+          "name": "札嘎其市场",
+          "transfer": "1号线札嘎其站步行约5–10分钟",
+          "duration": "35–50分钟",
+          "visit": "上午或午餐时去。市场可免费逛，吃海鲜先问含加工费的总价。"
+        },
+        {
+          "id": "biff-square",
+          "name": "BIFF广场",
+          "transfer": "沿电影街方向上行约5–10分钟",
+          "duration": "20–35分钟",
+          "visit": "上午稍晚或下午去步行街找电影人手印。广场免费。"
+        },
+        {
+          "id": "gukje-market",
+          "name": "国际市场",
+          "transfer": "向北走进市场巷道，约5–10分钟",
+          "duration": "30–45分钟",
+          "visit": "白天店铺选择更多。免费逛，各店营业时间自定。"
+        },
+        {
+          "id": "bupyeong-kkangtong-market",
+          "name": "富平罐头市场",
+          "transfer": "向西步行5–10分钟",
+          "duration": "30–45分钟",
+          "visit": "想吃小吃就傍晚去。进市场免费，摊位营业时间各异。"
+        }
+      ]
+    },
+    {
+      "id": "ecology",
+      "title": "乙淑岛生态线",
+      "area": "乙淑岛",
+      "duration": "从下端站起3–4小时",
+      "intro": "洛东江河口平缓慢走，适合观鸟或想避开城区人流的游客。",
+      "plan": "走有标志的开放线路。先在生态中心了解下游湿地开放范围。参加导览或进入管制区域须提前问管理方。",
+      "sources": [
+        {
+          "label": "釜山市公园指南",
+          "url": "https://www.busan.go.kr/eng/park04"
+        },
+        {
+          "label": "湿地开放规则",
+          "url": "https://www.busan.go.kr/wetland_eng/eulsukdo"
+        }
+      ],
+      "stops": [
+        {
+          "id": "eulsukdo-eco-park",
+          "name": "乙淑岛生态公园",
+          "transfer": "1号线到下端站，换公交到乙淑岛文化会馆站，含等车步行约20–35分钟",
+          "duration": "30–45分钟",
+          "visit": "天亮后从岛北部开放步道走起。公园免费。"
+        },
+        {
+          "id": "nakdong-estuary-eco-center",
+          "name": "洛东江河口生态中心",
+          "transfer": "沿有标识的过街路线向南走15–25分钟",
+          "duration": "35–50分钟",
+          "visit": "开馆时先看展、了解观鸟位置。普通入馆免费，体验活动另查预约。"
+        },
+        {
+          "id": "eulsukdo-migratory-bird-park",
+          "name": "乙淑岛候鸟公园",
+          "transfer": "从生态中心走到开放区域约5–15分钟",
+          "duration": "30–45分钟",
+          "visit": "冬季更适合看候鸟。到入口确认公众开放区域，沿开放步道走。"
+        }
+      ]
+    },
+    {
+      "id": "coast",
+      "title": "松岛滨海线",
+      "area": "松岛",
+      "duration": "从札嘎其出发3–4小时",
+      "intro": "从沙滩到林间岬角看松岛湾，可选缆车，也可用公交衔接。",
+      "plan": "周末或假日坐缆车前，看官网票期和气象公告。缆车停运时，可在公园开放的前提下换公交去岩南。",
+      "sources": [
+        {
+          "label": "Visit Busan松岛指南",
+          "url": "https://www.visitbusan.net/en/index.do?lang_cd=en&menuCd=DOM_000000303011001000&uc_seq=1176"
+        },
+        {
+          "label": "松岛缆车官方购票及公告",
+          "url": "https://busanaircruise.co.kr/"
+        }
+      ],
+      "stops": [
+        {
+          "id": "songdo-beach",
+          "name": "松岛海水浴场",
+          "transfer": "在札嘎其附近忠武洞交叉口一带搭公交，含候车步行约25–40分钟",
+          "duration": "30–45分钟",
+          "visit": "上午稍晚或下午走海滨步道。公共步道免费。"
+        },
+        {
+          "id": "songdo-marine-cable-car",
+          "name": "松岛海上缆车",
+          "transfer": "步行10–15分钟到东侧松岛湾站",
+          "duration": "30–60分钟",
+          "visit": "人多的日子尽早去。缆车收费，排队时间会变。买单程票可从岩南公园坐公交返回。"
+        },
+        {
+          "id": "amnam-park",
+          "name": "岩南公园",
+          "transfer": "从缆车上站步行5–15分钟进入公共步道",
+          "duration": "30–45分钟",
+          "visit": "白天走岬角林道，有坡段。公园免费。"
+        },
+        {
+          "id": "songdo-yonggung-bridge",
+          "name": "松岛龙宫云桥",
+          "transfer": "步行5–15分钟返回岩南公园入口附近",
+          "duration": "15–30分钟",
+          "visit": "给停止入场前留够时间。云桥单独收费，遇天气不佳可能关闭。"
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "title": "影岛亲子线",
+      "area": "影岛",
+      "duration": "从南浦出发4–5.5小时",
+      "intro": "搭配港口看桥、室内博物馆和一小段户外步行。可以多留时间玩展厅，缩短公园段。",
+      "plan": "下雨以博物馆为主。天气好时按步行安排太宗台，想乘园内交通先查当期公告。",
+      "sources": [
+        {
+          "label": "博物馆开放与票务",
+          "url": "https://www.mmk.or.kr/eng/?folder=information&page=viewing"
+        },
+        {
+          "label": "博物馆公交",
+          "url": "https://www.mmk.or.kr/eng/?folder=information&page=location"
+        },
+        {
+          "label": "太宗台官方旅游信息",
+          "url": "https://www.visitbusan.net/index.do?contentsSid=22&lang_cd=en&uc_seq=258"
+        }
+      ],
+      "stops": [
+        {
+          "id": "yeongdo-bridge",
+          "name": "影岛大桥",
+          "transfer": "从南浦站6号口步行5–10分钟",
+          "duration": "15–25分钟",
+          "visit": "在南浦侧看港口。公共人行道免费。"
+        },
+        {
+          "id": "national-maritime-museum",
+          "name": "韩国国立海洋博物馆",
+          "transfer": "从南浦一带坐186路，含等车约30–50分钟",
+          "duration": "60–90分钟",
+          "visit": "先看船模和水族通道。一般参观免费，特别活动另查时间和预约。"
+        },
+        {
+          "id": "taejongdae",
+          "name": "太宗台",
+          "transfer": "继续搭往太宗台方向的186路，含步行和等车约25–40分钟",
+          "duration": "60–90分钟",
+          "visit": "白天进园，公园免费。带小孩可挑一段短路往返，坡路多留时间。"
+        }
+      ]
+    },
+    {
+      "id": "countryside",
+      "title": "机张竹城乡野线",
+      "area": "机张竹城",
+      "duration": "从釜田出发往返4–5.5小时",
+      "intro": "到机张郡的渔村看海，进村后三处点位相邻，适合慢走。",
+      "plan": "离开机张站前先看回程村巴。公共室外路线无需预约，风大时就在村子一侧看港口。",
+      "sources": [
+        {
+          "label": "Visit Busan竹城村指南",
+          "url": "https://www.visitbusan.net/index.do?lang_cd=en&menuCd=DOM_000000202002001000&uc_seq=2388"
+        }
+      ],
+      "stops": [
+        {
+          "id": "jukseong-dream-open-set",
+          "name": "竹城梦幻影视外景地",
+          "transfer": "东海线到机张换6路村巴，釜田出发含换乘约65–100分钟",
+          "duration": "20–35分钟",
+          "visit": "白天看红屋顶和海景。外景免费，偶尔会有展览。"
+        },
+        {
+          "id": "hwanghakdae",
+          "name": "黄鹤台",
+          "transfer": "沿港口方向步行约5–10分钟",
+          "duration": "15–25分钟",
+          "visit": "白天沿公共道走近这处与诗人尹善道有关的海边小丘。"
+        },
+        {
+          "id": "jukseong-port",
+          "name": "竹城港",
+          "transfer": "接着步行5–10分钟到港边",
+          "duration": "25–40分钟",
+          "visit": "免费走公共港边，留出渔民作业通道。回程到村巴站乘车。"
+        }
+      ]
+    }
+  ]
+}

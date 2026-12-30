@@ -1,0 +1,305 @@
+{
+  "title": "Busan Travel Map & 5 Itineraries | BIFF Square Guide",
+  "h1": "Busan Travel Map: Five Routes from Markets to Fishing Villages",
+  "description": "Pick a Busan itinerary with five mapped routes from BIFF Square to Songdo, Yeongdo, Eulsukdo and Gijang. Compare time, transit and tickets.",
+  "nav": "Busan travel map",
+  "home": "BIFF Square guide",
+  "intro": "Busan’s markets, estuary and fishing villages sit at different ends of the city. Pick one area per half day to spend more time there and make fewer transfers. Start with Nampo for food and film history, Eulsukdo for birding, Songdo for sea views, Yeongdo for a family outing or Jukseong for a village walk.",
+  "map": "Five routes on the map",
+  "alt": "Schematic map with Eulsukdo to the west, Nampo in the centre, Songdo to the southwest, Yeongdo to the southeast and Jukseong in northeast Busan.",
+  "caption": "Schematic map. Clusters are enlarged for readability. Follow the stop list for transfers and walking directions.",
+  "north": "N",
+  "sea": "Korea Strait",
+  "river": "Nakdong River",
+  "titles": [
+    "Busan Travel Map: Five Routes from Markets to Fishing Villages",
+    "Beyond central Busan: An estuary and the fishing lanes of Jukseong",
+    "Winter birdwatching in Eulsukdo and four more Busan routes",
+    "Nampo on foot: From BIFF Square to the night market",
+    "Five Busan photo routes: From Songdo Bay to Jukseong harbour",
+    "How to plan five Busan routes by bus, rail and on foot"
+  ],
+  "headings": {
+    "routes": "Route itineraries",
+    "tips": "Practical travel tips",
+    "faq": "Busan travel FAQs"
+  },
+  "labels": {
+    "connection": "Getting there",
+    "duration": "Time on site",
+    "visit": "When and how to visit",
+    "official": "Official information",
+    "back": "Back to the map"
+  },
+  "tips": [
+    {
+      "title": "Timing and bookings",
+      "text": "Start the markets before the lunch rush or save Bupyeong for evening. For a holiday cable-car visit, check the operator’s weather and maintenance notices before buying. Call ahead for guided wetland programmes and confirm what parts of the park are open."
+    },
+    {
+      "title": "Documents",
+      "text": "Before departure, check the entry requirements for your passport. Save offline copies of your itinerary, accommodation address and insurance contact."
+    },
+    {
+      "title": "Public transport, money and data",
+      "text": "Check the last train or bus before leaving for Gijang. Carry some won for market stalls and keep a card for larger purchases. Korea uses 220 V, 60 Hz outlets with two round holes. Save the Korean names of your stops offline."
+    },
+    {
+      "title": "On the coast and in residential areas",
+      "text": "Stay behind fences and follow closure signs at wetland and cliff trails. Keep house entrances clear and voices low in Jukseong. Call 112 for police, 119 for fire or ambulance and 1330 for travel information."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which route can I do in three hours?",
+      "answer": "Walk from Jagalchi through BIFF Square to Gukje and Bupyeong. Go late afternoon if the Bupyeong food stalls are your priority."
+    },
+    {
+      "question": "Can I visit all five areas without a car?",
+      "answer": "Yes. Nampo is a walk, Songdo and Yeongdo use local buses, Eulsukdo uses Line 1 to Hadan plus a bus, and Jukseong uses the Donghae Line and village bus 6. Allow an extra buffer when changing for the village bus."
+    },
+    {
+      "question": "When should I visit Eulsukdo for birds?",
+      "answer": "Winter is the main season for migratory birds. Start in daylight for easier viewing, bring binoculars, and check which areas of the wetlands are open that day."
+    },
+    {
+      "question": "What works for children on a rainy day?",
+      "answer": "Spend the morning at the National Maritime Museum if it is open. Leave the Taejongdae walk for a clear day and check any hall or programme booking requirements before setting out."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Busan public transport",
+      "url": "https://www.visitbusan.net/index.do?lang_cd=en&menuCd=DOM_000000303012002000"
+    },
+    {
+      "label": "Korea Visa Portal",
+      "url": "https://www.visa.go.kr/"
+    },
+    {
+      "label": "Korea Tourism Organization emergency contacts",
+      "url": "https://english.visitkorea.or.kr/svc/faq/faqMainView.do?menuSn=404&pstSn=94"
+    },
+    {
+      "label": "Electricity and mobile service",
+      "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140041"
+    }
+  ],
+  "routes": [
+    {
+      "id": "culture",
+      "title": "Culture in Nampo",
+      "area": "Nampo",
+      "duration": "2.5–3.5 hours",
+      "intro": "A compact walk for first-timers, film fans and street-food stops, from the waterfront to the market lanes.",
+      "plan": "Start late afternoon for food stalls at Bupyeong, or go before lunch for more room in the market aisles. Walk the four stops independently, with no route reservation.",
+      "sources": [
+        {
+          "label": "Korea Tourism Organization’s Nampo guide",
+          "url": "https://english.visitkorea.or.kr/svc/whereToGo/hdrdslt/hdrdsltView.do?crsSn=349124"
+        }
+      ],
+      "stops": [
+        {
+          "id": "jagalchi-market",
+          "name": "Jagalchi Market",
+          "transfer": "Line 1 to Jagalchi, then 5–10 min on foot",
+          "duration": "35–50 min",
+          "visit": "Morning or lunch. The market is free to browse. Confirm the total with preparation before ordering seafood."
+        },
+        {
+          "id": "biff-square",
+          "name": "BIFF Square",
+          "transfer": "5–10 min walk uphill towards the cinema street",
+          "duration": "20–35 min",
+          "visit": "Late morning or afternoon. Look for film handprints on the pedestrian street. The public square is free."
+        },
+        {
+          "id": "gukje-market",
+          "name": "Gukje Market",
+          "transfer": "5–10 min walk north into the market lanes",
+          "duration": "30–45 min",
+          "visit": "Daytime for a wider choice of shops. Free to browse, with individual shop hours."
+        },
+        {
+          "id": "bupyeong-kkangtong-market",
+          "name": "Bupyeong Kkangtong Market",
+          "transfer": "5–10 min walk west",
+          "duration": "30–45 min",
+          "visit": "Arrive in the evening for food stalls. Entry is free and stalls have individual hours."
+        }
+      ]
+    },
+    {
+      "id": "ecology",
+      "title": "Eulsukdo wetlands",
+      "area": "Eulsukdo",
+      "duration": "3–4 hours from Hadan",
+      "intro": "A slow, mostly level outing on the Nakdong River estuary for birdwatchers and anyone seeking open space.",
+      "plan": "Use the signed public paths. Visit the centre before the lower wetland and ask about access. Contact the operator in advance for guided or restricted-area activities.",
+      "sources": [
+        {
+          "label": "Busan’s park guide",
+          "url": "https://www.busan.go.kr/eng/park04"
+        },
+        {
+          "label": "Wetland access rules",
+          "url": "https://www.busan.go.kr/wetland_eng/eulsukdo"
+        }
+      ],
+      "stops": [
+        {
+          "id": "eulsukdo-eco-park",
+          "name": "Eulsukdo Eco Park",
+          "transfer": "Line 1 to Hadan, then bus to the Eulsukdo Culture Center stop. Allow 20–35 min including the transfer and walk",
+          "duration": "30–45 min",
+          "visit": "Start in daylight. Walk the upper island’s open paths. Public park access is free."
+        },
+        {
+          "id": "nakdong-estuary-eco-center",
+          "name": "Nakdong Estuary Eco Center",
+          "transfer": "15–25 min walk south via signed crossings",
+          "duration": "35–50 min",
+          "visit": "Visit during exhibition hours for context and viewing advice. Standard entry is free. Confirm programme bookings separately."
+        },
+        {
+          "id": "eulsukdo-migratory-bird-park",
+          "name": "Eulsukdo Migratory Bird Park",
+          "transfer": "5–15 min walk from the centre to the open section",
+          "duration": "30–45 min",
+          "visit": "Winter is best for migratory birds. Check the public zone at the entrance and stay on open paths."
+        }
+      ]
+    },
+    {
+      "id": "coast",
+      "title": "Songdo by the sea",
+      "area": "Songdo",
+      "duration": "3–4 hours from Jagalchi",
+      "intro": "A beach-to-headland trip for visitors who want views of the bay and a choice of walking or riding.",
+      "plan": "For a weekend or holiday ride, check the official booking calendar and service notices before paying. If the cable car stops, use the bus to Amnam Park when the park is open.",
+      "sources": [
+        {
+          "label": "Visit Busan Songdo guide",
+          "url": "https://www.visitbusan.net/en/index.do?lang_cd=en&menuCd=DOM_000000303011001000&uc_seq=1176"
+        },
+        {
+          "label": "Busan Air Cruise tickets and notices",
+          "url": "https://busanaircruise.co.kr/"
+        }
+      ],
+      "stops": [
+        {
+          "id": "songdo-beach",
+          "name": "Songdo Beach",
+          "transfer": "Bus from the Chungmu-dong Junction area near Jagalchi. Allow 25–40 min including the wait and walk",
+          "duration": "30–45 min",
+          "visit": "Late morning or afternoon for the seafront walk. The public promenade is free."
+        },
+        {
+          "id": "songdo-marine-cable-car",
+          "name": "Songdo Marine Cable Car",
+          "transfer": "10–15 min walk to the east-side Songdo Bay station",
+          "duration": "30–60 min",
+          "visit": "Earlier is easier on busy days. The ride is paid and queues vary. For a one-way ticket, plan to return by bus from Amnam Park."
+        },
+        {
+          "id": "amnam-park",
+          "name": "Amnam Park",
+          "transfer": "5–15 min walk from the upper station to the public park paths",
+          "duration": "30–45 min",
+          "visit": "Use the wooded headland paths in daylight. Allow for slopes. Public park admission is free."
+        },
+        {
+          "id": "songdo-yonggung-bridge",
+          "name": "Songdo Yonggung Suspension Bridge",
+          "transfer": "5–15 min walk back towards the Amnam Park entrance",
+          "duration": "15–30 min",
+          "visit": "Allow time before last admission. The bridge has its own paid entry and may close in bad weather."
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "title": "A family day in Yeongdo",
+      "area": "Yeongdo",
+      "duration": "4–5.5 hours from Nampo",
+      "intro": "Mix an indoor museum with a harbour crossing and a short outdoor leg. Give children more time at the museum and shorten the park walk if needed.",
+      "plan": "Use the museum as the main stop in rain. In dry weather plan Taejongdae as a walk and check the latest transport notice locally before relying on a ride inside the park.",
+      "sources": [
+        {
+          "label": "Museum hours and admission",
+          "url": "https://www.mmk.or.kr/eng/?folder=information&page=viewing"
+        },
+        {
+          "label": "Museum bus access",
+          "url": "https://www.mmk.or.kr/eng/?folder=information&page=location"
+        },
+        {
+          "label": "Taejongdae visitor information",
+          "url": "https://www.visitbusan.net/index.do?contentsSid=22&lang_cd=en&uc_seq=258"
+        }
+      ],
+      "stops": [
+        {
+          "id": "yeongdo-bridge",
+          "name": "Yeongdodaegyo Bridge",
+          "transfer": "5–10 min walk from Nampo Station exit 6",
+          "duration": "15–25 min",
+          "visit": "Stop on the Nampo side to look over the harbour. The public walkway is free."
+        },
+        {
+          "id": "national-maritime-museum",
+          "name": "Korea National Maritime Museum",
+          "transfer": "Take bus 186 from the Nampo area. Allow 30–50 min including the wait",
+          "duration": "60–90 min",
+          "visit": "Start with ship models and the aquarium passage. General admission is free. Check schedules and reservations for special programmes."
+        },
+        {
+          "id": "taejongdae",
+          "name": "Taejongdae Park",
+          "transfer": "Continue on bus 186 in the Taejongdae direction. Allow 25–40 min with the walk and wait",
+          "duration": "60–90 min",
+          "visit": "Go in daylight. The park is free. With younger children, choose a short out-and-back and allow extra time for slopes."
+        }
+      ]
+    },
+    {
+      "id": "countryside",
+      "title": "Jukseong fishing village",
+      "area": "Jukseong",
+      "duration": "4–5.5 hours return from Bujeon",
+      "intro": "A Gijang County village walk for sea views and a quieter afternoon, with three stops close together once you arrive.",
+      "plan": "Check the return village bus before leaving Gijang Station. The public outdoor walk needs no booking. In strong wind stay on the village side of the harbour.",
+      "sources": [
+        {
+          "label": "Visit Busan guide to Jukseong",
+          "url": "https://www.visitbusan.net/index.do?lang_cd=en&menuCd=DOM_000000202002001000&uc_seq=2388"
+        }
+      ],
+      "stops": [
+        {
+          "id": "jukseong-dream-open-set",
+          "name": "Jukseong Dream Open Set",
+          "transfer": "Take the Donghae Line to Gijang and village bus 6 to the film set. Allow 65–100 min from Bujeon with the transfer",
+          "duration": "20–35 min",
+          "visit": "Go in daylight for the red roof and sea view. The exterior is free to view. It is a filming set with occasional exhibitions."
+        },
+        {
+          "id": "hwanghakdae",
+          "name": "Hwanghakdae",
+          "transfer": "5–10 min walk towards the harbour",
+          "duration": "15–25 min",
+          "visit": "Stop at the low coastal rise associated with poet Yun Seondo. Visit in daylight and stay on the public approach."
+        },
+        {
+          "id": "jukseong-port",
+          "name": "Jukseong Port",
+          "transfer": "5–10 min walk onwards to the harbour edge",
+          "duration": "25–40 min",
+          "visit": "Walk the public harbour side, keeping access clear for fishing crews. No admission. Return via the village bus stop."
+        }
+      ]
+    }
+  ]
+}
